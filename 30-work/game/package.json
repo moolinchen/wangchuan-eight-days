@@ -1,0 +1,11 @@
+{
+  "name": "wangchuan-badays",
+  "private": true,
+  "type": "module",
+  "description": "辋川八日 规则引擎、数据与校验（无界面）",
+  "scripts": {
+    "build-data": "node tools/build_data.js",
+    "validate": "node tools/validate_spec.js",
+    "simulate": "node tools/simulate.js"
+  }
+}

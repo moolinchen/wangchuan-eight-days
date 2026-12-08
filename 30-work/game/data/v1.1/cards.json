@@ -1,0 +1,1024 @@
+{
+  "schema_version": 1,
+  "ruleset_id": "wangchuan-1.1",
+  "categories": {
+    "WATER": "山水",
+    "WOOD": "草木",
+    "LIGHT": "光影",
+    "SOUND": "声音",
+    "TRAVEL": "行旅",
+    "HUMAN": "人情"
+  },
+  "traces": {
+    "WATERSIDE": "临水",
+    "SUMMIT": "登高",
+    "SOUNDTRACE": "闻声",
+    "COMPANY": "会友",
+    "MOONLIGHT": "月色",
+    "BLOSSOM": "花木"
+  },
+  "weather_names": {
+    "W01": "晴光",
+    "W02": "微雨",
+    "W03": "流云",
+    "W04": "山风"
+  },
+  "condition_ops": [
+    "any",
+    "all",
+    "weather_in",
+    "trace",
+    "quiet_at_least"
+  ],
+  "cards": [
+    {
+      "id": "I_WATER",
+      "type": "imagery",
+      "name": "山水",
+      "copies": 4,
+      "category": "WATER",
+      "depicts": "溪流、湖面、远山"
+    },
+    {
+      "id": "I_WOOD",
+      "type": "imagery",
+      "name": "草木",
+      "copies": 4,
+      "category": "WOOD",
+      "depicts": "竹影、花枝、柳色"
+    },
+    {
+      "id": "I_LIGHT",
+      "type": "imagery",
+      "name": "光影",
+      "copies": 4,
+      "category": "LIGHT",
+      "depicts": "斜照、月光、倒影"
+    },
+    {
+      "id": "I_SOUND",
+      "type": "imagery",
+      "name": "声音",
+      "copies": 4,
+      "category": "SOUND",
+      "depicts": "鸟鸣、琴声、人声"
+    },
+    {
+      "id": "I_TRAVEL",
+      "type": "imagery",
+      "name": "行旅",
+      "copies": 4,
+      "category": "TRAVEL",
+      "depicts": "舟行、山径、送行"
+    },
+    {
+      "id": "I_HUMAN",
+      "type": "imagery",
+      "name": "人情",
+      "copies": 4,
+      "category": "HUMAN",
+      "depicts": "书信、邀约、旧友"
+    },
+    {
+      "type": "action",
+      "copies": 2,
+      "cost_ap": 1,
+      "timing": "idle",
+      "id": "A01",
+      "name": "泛舟",
+      "effect_id": "fanzhou",
+      "params": {
+        "trace": "WATERSIDE"
+      },
+      "text": "从所见取1张意象并补位，再从意象牌库顶摸1张；获得本日「临水」。",
+      "ruling": "与轻舟不同，第二张是盲摸而非公开选取；获得临水不代表又执行了一次基础采风。"
+    },
+    {
+      "type": "action",
+      "copies": 2,
+      "cost_ap": 1,
+      "timing": "idle",
+      "id": "A02",
+      "name": "登高",
+      "effect_id": "denggao",
+      "params": {
+        "view": 3,
+        "take": 2,
+        "trace": "SUMMIT"
+      },
+      "text": "查看意象牌库顶3张，选2张加入手牌，其余按原顺序放牌库底；获得本日「登高」。不足3张时按重洗规则补足。",
+      "ruling": "这是完整一次耗时行动，查看选择不另耗时。获得两张牌可分别满足天气和古琴的条件，但各限次仍有效。"
+    },
+    {
+      "type": "action",
+      "copies": 2,
+      "cost_ap": 1,
+      "timing": "idle",
+      "id": "A03",
+      "name": "抚琴",
+      "effect_id": "fuqin",
+      "params": {
+        "quiet": 1,
+        "trace": "SOUNDTRACE"
+      },
+      "text": "从所见取1张意象并补位，获得1静意及本日「闻声」。",
+      "ruling": "获得1静意是牌本身效果，不属于基础静观；不触发流云或风灯。"
+    },
+    {
+      "type": "action",
+      "copies": 2,
+      "cost_ap": 1,
+      "timing": "idle",
+      "id": "A04",
+      "name": "访友",
+      "effect_id": "fangyou",
+      "params": {
+        "trace": "COMPANY"
+      },
+      "text": "从所见取1张意象并补位，获得本日「会友」；随后可支付今日邀约素材，免费执行一次基础应邀的完整效果。仍受每日应邀一次限制。",
+      "ruling": "先取得意象，后决定是否免费应邀；免费只免时辰，指定意象和每日限次都不免。整张访友只消耗1时辰。"
+    },
+    {
+      "type": "action",
+      "copies": 2,
+      "cost_ap": 1,
+      "timing": "idle",
+      "id": "A05",
+      "name": "夜游",
+      "effect_id": "yeyou",
+      "params": {
+        "quiet": 1,
+        "trace": "MOONLIGHT"
+      },
+      "text": "从所见取1张意象并补位，获得1静意及本日「月色」。月色是观察踪迹，不改变天气，也不另开夜间回合。",
+      "ruling": "月色只是踪迹。晴光天气下也能进行夜游，表示本日曾有该观察时段，不制造天气矛盾的追加规则。"
+    },
+    {
+      "type": "action",
+      "copies": 2,
+      "cost_ap": 1,
+      "timing": "idle",
+      "id": "A06",
+      "name": "采撷",
+      "effect_id": "caixie",
+      "params": {
+        "trace": "BLOSSOM"
+      },
+      "text": "从所见取1张意象并补位；随后可弃1张意象手牌，再从所见取1张并补位；获得本日「花木」。弃换部分可放弃。",
+      "ruling": "可弃刚取得的牌，也可弃旧牌；获得数量净值通常仍为+1。花木踪迹即使放弃弃换也照常获得。"
+    },
+    {
+      "type": "tip",
+      "copies": 2,
+      "cost_ap": 0,
+      "timing": "idle",
+      "id": "T01",
+      "name": "灵光一现",
+      "effect_id": "linguang",
+      "params": {
+        "quiet": 1
+      },
+      "text": "获得1静意。静意已满时不可使用。",
+      "ruling": "当前静意满值时按钮不可用；不允许为了弃技巧牌而打出无效灵光。日末可以正常弃它。"
+    },
+    {
+      "type": "tip",
+      "copies": 2,
+      "cost_ap": 0,
+      "timing": "idle",
+      "id": "T02",
+      "name": "移步换景",
+      "effect_id": "yibu",
+      "params": {
+        "min": 1,
+        "max": 3
+      },
+      "text": "选择所见中1至3张牌，按槽位从左到右放入意象牌库底，再按槽位从左到右补满。新牌可能仍是同类。",
+      "ruling": "只能换所见，不能换邀约、器物或目标。先全部置底、再补位，避免一张张刷新时提前把同次新牌再刷新。 所见不足3张时，只能从现有牌中选择1张至全部；补位不足时按牌库耗尽规则处理。"
+    },
+    {
+      "type": "tip",
+      "copies": 2,
+      "cost_ap": 0,
+      "timing": "poem_response",
+      "id": "T03",
+      "name": "借景成章",
+      "effect_id": "jiejing",
+      "params": {},
+      "text": "仅在成景宣告后、支付前使用：把将支付的一张实体意象视为一种所需类别。本次成景不可同时使用观照；不减少实体牌数量。",
+      "ruling": "不占每日锦囊名额（v1.1）。每次成景仍只能使用观照或借景之一，最多转换一张；画卷回收后恢复原生类别。"
+    },
+    {
+      "type": "tip",
+      "copies": 2,
+      "cost_ap": 0,
+      "timing": "idle",
+      "id": "T04",
+      "name": "故人馈赠",
+      "effect_id": "kuizeng",
+      "params": {},
+      "text": "从所见取1张意象并补位，不增加会友踪迹或交游分。",
+      "ruling": "这是素材补给，不是一次应邀。可在时辰0但尚未结束今日时使用，把牌保留到次日。"
+    },
+    {
+      "type": "tip",
+      "copies": 2,
+      "cost_ap": 0,
+      "timing": "idle",
+      "id": "T05",
+      "name": "留住片刻",
+      "effect_id": "liuzhu",
+      "params": {},
+      "text": "第1至7天的行动空档，选择本日已有的一种踪迹记录；次日晨起重置踪迹后恢复这一种。不能保留应邀次数、天气、分数或器物触发次数。",
+      "ruling": "目标踪迹必须已经存在，不能提前保留未来将出现的踪迹。第8日没有次日，因此不可使用。"
+    },
+    {
+      "type": "tip",
+      "copies": 2,
+      "cost_ap": 0,
+      "timing": "idle",
+      "id": "T06",
+      "name": "随遇而安",
+      "effect_id": "suiyu",
+      "params": {},
+      "text": "把今日有效天气改为晴光、微雨、流云、山风中的另一种，持续到日末。不改变天气牌顺序，不重置每日天气收益已用标记，不追溯已完成诗景。",
+      "ruling": "只能选与当前有效天气不同的天气；不需要库中还有该天气牌。它改今日状态，不移动或复制实体天气牌。"
+    },
+    {
+      "type": "equipment",
+      "copies": 1,
+      "id": "E01",
+      "name": "古琴",
+      "slot": "study",
+      "effect_id": "guqin",
+      "params": {
+        "quiet": 1,
+        "trace": "SOUNDTRACE"
+      },
+      "text": "每日第一次在装备后实际获得声音意象时，获得1静意及本日「闻声」。即使静意已满也消耗本日触发机会（闻声照常获得）。初始发牌不触发。"
+    },
+    {
+      "type": "equipment",
+      "copies": 1,
+      "id": "E02",
+      "name": "画卷",
+      "slot": "study",
+      "effect_id": "huajuan",
+      "params": {
+        "max_sketch": 1,
+        "require_verified": true
+      },
+      "text": "每天完成一个二材诗景且印证成功后，可把本次支付的一张实体意象留为画稿（最多1张），不进入弃牌堆；次日晨起归手。替换画卷时，附属画稿弃置。三材诗景或未印证的诗景不触发。"
+    },
+    {
+      "type": "equipment",
+      "copies": 1,
+      "id": "E03",
+      "name": "书匣",
+      "slot": "study",
+      "effect_id": "shuxia",
+      "params": {
+        "hand_limit": 7,
+        "morning_swap": true
+      },
+      "text": "意象日末手牌上限由5增加至7。晨起画稿归手之后、摸技巧之前：可弃1张意象手牌，再从所见取1张并补位（每日一次，可放弃）。技巧上限仍为3。"
+    },
+    {
+      "type": "equipment",
+      "copies": 1,
+      "id": "E04",
+      "name": "轻舟",
+      "slot": "travel",
+      "effect_id": "qingzhou",
+      "params": {
+        "take": 2,
+        "discard": 1,
+        "trace": "WATERSIDE"
+      },
+      "text": "每日第一次选择公开取牌的基础采风时，可改为依次从所见取2张（每次补位），然后弃1张意象手牌，并获得本日「临水」。不能替代盲摸，不强化泛舟等行动牌。"
+    },
+    {
+      "type": "equipment",
+      "copies": 1,
+      "id": "E05",
+      "name": "竹杖",
+      "slot": "travel",
+      "effect_id": "zhuzhang",
+      "params": {
+        "traces": [
+          "SUMMIT",
+          "BLOSSOM"
+        ],
+        "refresh": 1
+      },
+      "text": "每日第一次基础采风结束后，可获得本日「登高」或「花木」之一，并可将所见1张置底后补位；可只获得踪迹不刷新。即使放弃本次触发也不延后至下一次。"
+    },
+    {
+      "type": "equipment",
+      "copies": 1,
+      "id": "E06",
+      "name": "风灯",
+      "slot": "travel",
+      "effect_id": "fengdeng",
+      "params": {
+        "trace": "MOONLIGHT",
+        "quiet_if_weather": [
+          "W02",
+          "W03"
+        ],
+        "quiet": 1
+      },
+      "text": "每日第一次基础静观结束后，获得本日「月色」；若此刻有效天气为微雨或流云，再获得1静意。抚琴、夜游、灵光一现不算基础静观。"
+    },
+    {
+      "id": "P01",
+      "type": "poem",
+      "name": "《鹿柴》",
+      "copies": 1,
+      "size": 2,
+      "recipe": [
+        "WOOD",
+        "SOUND"
+      ],
+      "base": 3,
+      "verify": {
+        "op": "any",
+        "args": [
+          {
+            "op": "weather_in",
+            "args": [
+              "W01"
+            ]
+          },
+          {
+            "op": "trace",
+            "args": [
+              "SOUNDTRACE"
+            ]
+          }
+        ]
+      },
+      "verify_text": "晴光天气，或本日有闻声踪迹",
+      "verify_bonus": 2,
+      "reward": {
+        "quiet": 1
+      },
+      "sketch_eligible": true,
+      "design_note": "“不见人”与“但闻人语响”的感知差异，转译为声与光的观察。"
+    },
+    {
+      "id": "P02",
+      "type": "poem",
+      "name": "《竹里馆》",
+      "copies": 1,
+      "size": 2,
+      "recipe": [
+        "SOUND",
+        "LIGHT"
+      ],
+      "base": 3,
+      "verify": {
+        "op": "any",
+        "args": [
+          {
+            "op": "trace",
+            "args": [
+              "SOUNDTRACE"
+            ]
+          },
+          {
+            "op": "trace",
+            "args": [
+              "MOONLIGHT"
+            ]
+          }
+        ]
+      },
+      "verify_text": "本日有闻声或月色踪迹",
+      "verify_bonus": 2,
+      "reward": {
+        "quiet": 1
+      },
+      "sketch_eligible": true,
+      "design_note": "独处、琴声与月光共同构成诗境。"
+    },
+    {
+      "id": "P03",
+      "type": "poem",
+      "name": "《相思》",
+      "copies": 1,
+      "size": 2,
+      "recipe": [
+        "HUMAN",
+        "WOOD"
+      ],
+      "base": 3,
+      "verify": {
+        "op": "trace",
+        "args": [
+          "COMPANY"
+        ]
+      },
+      "verify_text": "本日有会友踪迹",
+      "verify_bonus": 2,
+      "reward": {
+        "quiet": 1
+      },
+      "sketch_eligible": true,
+      "design_note": "植物意象与对他人的惦念相联系；不预设唯一情感对象。"
+    },
+    {
+      "id": "P04",
+      "type": "poem",
+      "name": "《辛夷坞》",
+      "copies": 1,
+      "size": 2,
+      "recipe": [
+        "WOOD",
+        "LIGHT"
+      ],
+      "base": 3,
+      "verify": {
+        "op": "any",
+        "args": [
+          {
+            "op": "weather_in",
+            "args": [
+              "W02"
+            ]
+          },
+          {
+            "op": "trace",
+            "args": [
+              "BLOSSOM"
+            ]
+          }
+        ]
+      },
+      "verify_text": "微雨天气，或本日有花木踪迹",
+      "verify_bonus": 2,
+      "reward": {
+        "quiet": 1
+      },
+      "sketch_eligible": true,
+      "design_note": "花开花落的观察被转译成顺应条件，而非采集真实花朵。"
+    },
+    {
+      "id": "P05",
+      "type": "poem",
+      "name": "《白石滩》",
+      "copies": 1,
+      "size": 2,
+      "recipe": [
+        "WATER",
+        "LIGHT"
+      ],
+      "base": 3,
+      "verify": {
+        "op": "any",
+        "args": [
+          {
+            "op": "trace",
+            "args": [
+              "WATERSIDE"
+            ]
+          },
+          {
+            "op": "trace",
+            "args": [
+              "MOONLIGHT"
+            ]
+          }
+        ]
+      },
+      "verify_text": "本日有临水或月色踪迹",
+      "verify_bonus": 2,
+      "reward": {
+        "quiet": 1
+      },
+      "sketch_eligible": true,
+      "design_note": "水、石与月色之间的观看关系。"
+    },
+    {
+      "id": "P06",
+      "type": "poem",
+      "name": "《柳浪》",
+      "copies": 1,
+      "size": 2,
+      "recipe": [
+        "WATER",
+        "WOOD"
+      ],
+      "base": 3,
+      "verify": {
+        "op": "any",
+        "args": [
+          {
+            "op": "weather_in",
+            "args": [
+              "W04"
+            ]
+          },
+          {
+            "op": "trace",
+            "args": [
+              "WATERSIDE"
+            ]
+          }
+        ]
+      },
+      "verify_text": "山风天气，或本日有临水踪迹",
+      "verify_bonus": 2,
+      "reward": {
+        "quiet": 1
+      },
+      "sketch_eligible": true,
+      "design_note": "柳影与水面的相互映照。"
+    },
+    {
+      "id": "P07",
+      "type": "poem",
+      "name": "《山居秋暝》",
+      "copies": 1,
+      "size": 3,
+      "recipe": [
+        "WATER",
+        "LIGHT",
+        "HUMAN"
+      ],
+      "base": 5,
+      "verify": {
+        "op": "all",
+        "args": [
+          {
+            "op": "weather_in",
+            "args": [
+              "W02",
+              "W03"
+            ]
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "trace",
+                "args": [
+                  "WATERSIDE"
+                ]
+              },
+              {
+                "op": "trace",
+                "args": [
+                  "COMPANY"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "verify_text": "天气为微雨或流云，且本日有临水或会友踪迹",
+      "verify_bonus": 2,
+      "reward": {},
+      "sketch_eligible": false,
+      "design_note": "自然景物中保留人的活动，不把山居解释为彻底脱离人群。"
+    },
+    {
+      "id": "P08",
+      "type": "poem",
+      "name": "《终南别业》",
+      "copies": 1,
+      "size": 3,
+      "recipe": [
+        "WATER",
+        "TRAVEL",
+        "WOOD"
+      ],
+      "base": 5,
+      "verify": {
+        "op": "all",
+        "args": [
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "trace",
+                "args": [
+                  "WATERSIDE"
+                ]
+              },
+              {
+                "op": "trace",
+                "args": [
+                  "SUMMIT"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "quiet_at_least",
+            "args": [
+              1
+            ]
+          }
+        ]
+      },
+      "verify_text": "本日有临水或登高踪迹，且本次支付完成后仍至少有1静意",
+      "verify_bonus": 2,
+      "reward": {},
+      "sketch_eligible": false,
+      "design_note": "行路与停留相互转化；静意应有实际保留成本。"
+    },
+    {
+      "id": "P09",
+      "type": "poem",
+      "name": "《送元二使安西》",
+      "copies": 1,
+      "size": 3,
+      "recipe": [
+        "TRAVEL",
+        "HUMAN",
+        "LIGHT"
+      ],
+      "base": 5,
+      "verify": {
+        "op": "trace",
+        "args": [
+          "COMPANY"
+        ]
+      },
+      "verify_text": "本日有会友踪迹",
+      "verify_bonus": 2,
+      "reward": {},
+      "sketch_eligible": false,
+      "design_note": "赠答、送别与前路之间的联系。"
+    },
+    {
+      "id": "P10",
+      "type": "poem",
+      "name": "《鸟鸣涧》",
+      "copies": 1,
+      "size": 3,
+      "recipe": [
+        "WOOD",
+        "SOUND",
+        "LIGHT"
+      ],
+      "base": 5,
+      "verify": {
+        "op": "all",
+        "args": [
+          {
+            "op": "weather_in",
+            "args": [
+              "W01",
+              "W02",
+              "W03"
+            ]
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "trace",
+                "args": [
+                  "SOUNDTRACE"
+                ]
+              },
+              {
+                "op": "trace",
+                "args": [
+                  "MOONLIGHT"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "verify_text": "天气不是山风，且本日有闻声或月色踪迹",
+      "verify_bonus": 2,
+      "reward": {},
+      "sketch_eligible": false,
+      "design_note": "微小声响与环境感知；该诗不标为辋川二十景之一。"
+    },
+    {
+      "id": "P11",
+      "type": "poem",
+      "name": "《汉江临泛》",
+      "copies": 1,
+      "size": 3,
+      "recipe": [
+        "WATER",
+        "TRAVEL",
+        "LIGHT"
+      ],
+      "base": 5,
+      "verify": {
+        "op": "all",
+        "args": [
+          {
+            "op": "weather_in",
+            "args": [
+              "W01",
+              "W03"
+            ]
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "trace",
+                "args": [
+                  "WATERSIDE"
+                ]
+              },
+              {
+                "op": "trace",
+                "args": [
+                  "SUMMIT"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "verify_text": "天气为晴光或流云，且本日有临水或登高踪迹",
+      "verify_bonus": 2,
+      "reward": {},
+      "sketch_eligible": false,
+      "design_note": "水天空间与游历观看；不是辋川地理实景复原。"
+    },
+    {
+      "id": "P12",
+      "type": "poem",
+      "name": "《渭川田家》",
+      "copies": 1,
+      "size": 3,
+      "recipe": [
+        "WOOD",
+        "HUMAN",
+        "SOUND"
+      ],
+      "base": 5,
+      "verify": {
+        "op": "all",
+        "args": [
+          {
+            "op": "weather_in",
+            "args": [
+              "W01",
+              "W04"
+            ]
+          },
+          {
+            "op": "any",
+            "args": [
+              {
+                "op": "trace",
+                "args": [
+                  "COMPANY"
+                ]
+              },
+              {
+                "op": "trace",
+                "args": [
+                  "BLOSSOM"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "verify_text": "天气为晴光或山风，且本日有会友或花木踪迹",
+      "verify_bonus": 2,
+      "reward": {},
+      "sketch_eligible": false,
+      "design_note": "把田园中的人的生活保留下来。"
+    },
+    {
+      "id": "N01",
+      "type": "invitation",
+      "name": "故友来访",
+      "copies": 1,
+      "pay": "HUMAN",
+      "reward": {
+        "take": 2,
+        "trace": "COMPANY",
+        "response_count": 1
+      }
+    },
+    {
+      "id": "N02",
+      "type": "invitation",
+      "name": "远方来书",
+      "copies": 1,
+      "pay": "HUMAN",
+      "reward": {
+        "take": 2,
+        "trace": "COMPANY",
+        "response_count": 1
+      }
+    },
+    {
+      "id": "N03",
+      "type": "invitation",
+      "name": "山中访旧",
+      "copies": 1,
+      "pay": "TRAVEL",
+      "reward": {
+        "take": 2,
+        "trace": "COMPANY",
+        "response_count": 1
+      }
+    },
+    {
+      "id": "N04",
+      "type": "invitation",
+      "name": "临行相送",
+      "copies": 1,
+      "pay": "TRAVEL",
+      "reward": {
+        "take": 2,
+        "trace": "COMPANY",
+        "response_count": 1
+      }
+    },
+    {
+      "id": "N05",
+      "type": "invitation",
+      "name": "相约看花",
+      "copies": 1,
+      "pay": "WOOD",
+      "reward": {
+        "take": 2,
+        "trace": "COMPANY",
+        "response_count": 1
+      }
+    },
+    {
+      "id": "N06",
+      "type": "invitation",
+      "name": "共赏晚照",
+      "copies": 1,
+      "pay": "LIGHT",
+      "reward": {
+        "take": 2,
+        "trace": "COMPANY",
+        "response_count": 1
+      }
+    },
+    {
+      "id": "N07",
+      "type": "invitation",
+      "name": "邀听新曲",
+      "copies": 1,
+      "pay": "SOUND",
+      "reward": {
+        "take": 2,
+        "trace": "COMPANY",
+        "response_count": 1
+      }
+    },
+    {
+      "id": "N08",
+      "type": "invitation",
+      "name": "溪边同游",
+      "copies": 1,
+      "pay": "WATER",
+      "reward": {
+        "take": 2,
+        "trace": "COMPANY",
+        "response_count": 1
+      }
+    },
+    {
+      "type": "weather",
+      "copies": 2,
+      "id": "W01",
+      "name": "晴光",
+      "effect_id": "gain_bonus",
+      "params": {
+        "category": "LIGHT",
+        "quiet": 1
+      },
+      "text": "每日第一次实际获得光影意象后，获得1静意；满值也消耗天气收益机会。"
+    },
+    {
+      "type": "weather",
+      "copies": 2,
+      "id": "W02",
+      "name": "微雨",
+      "effect_id": "gain_bonus",
+      "params": {
+        "category": "WATER",
+        "quiet": 1
+      },
+      "text": "每日第一次实际获得山水意象后，获得1静意；满值也消耗天气收益机会。"
+    },
+    {
+      "type": "weather",
+      "copies": 2,
+      "id": "W03",
+      "name": "流云",
+      "effect_id": "after_jingguan_swap",
+      "params": {},
+      "text": "每日第一次基础静观结束后，可弃1张意象手牌，从所见取1张并补位；不执行也消耗天气收益机会。"
+    },
+    {
+      "type": "weather",
+      "copies": 2,
+      "id": "W04",
+      "name": "山风",
+      "effect_id": "after_caifeng_refresh",
+      "params": {},
+      "text": "每日第一次基础采风结束后，可将所见1张置底并补位；不执行也消耗天气收益机会。"
+    },
+    {
+      "id": "R01",
+      "type": "role",
+      "name": "王维",
+      "copies": 1,
+      "abilities": [
+        {
+          "id": "guanzhao",
+          "name": "观照",
+          "quiet_cost": 1,
+          "text": "仅在成景支付方案中使用。选择一张将支付的意象，再选择其临时对应的配方类别，消耗1静意；其他支付牌必须原生匹配。每次成景最多转换1张，不可同时使用借景成章，不可用于应邀或置办。"
+        },
+        {
+          "id": "kongming",
+          "name": "空明",
+          "quiet_cost": 2,
+          "text": "行动空档，不耗时辰：消耗2静意，获得本日一种踪迹（临水、登高、闻声、月色、花木之一；不能获得会友）。每日一次。不是锦囊，不占锦囊名额。"
+        }
+      ]
+    }
+  ],
+  "changes_from": "wangchuan-1.0",
+  "changes": [
+    {
+      "change_id": "C01",
+      "target": "rules.quiet.max",
+      "summary": "静意上限 2→3，减少溢出，给观照与空明留出储备空间"
+    },
+    {
+      "change_id": "C02",
+      "target": "R01 王维",
+      "summary": "新增第二能力【空明】：0时辰，消耗2静意，获得本日一种踪迹（不含会友），每日一次，不是锦囊"
+    },
+    {
+      "change_id": "C03",
+      "target": "E01 古琴",
+      "summary": "触发时额外获得本日「闻声」"
+    },
+    {
+      "change_id": "C04",
+      "target": "E03 书匣",
+      "summary": "增加晨起换牌：每日一次弃1意象、从所见取1"
+    },
+    {
+      "change_id": "C05",
+      "target": "E05 竹杖",
+      "summary": "踪迹改为「登高」或「花木」二选一"
+    },
+    {
+      "change_id": "C06",
+      "target": "T03 借景成章 / rules.jiejing_uses_tip_limit",
+      "summary": "借景成章不再占用每日锦囊名额"
+    },
+    {
+      "change_id": "C07",
+      "target": "rules.basic_actions.yandu",
+      "summary": "研读改为：不耗时辰，弃1张技巧牌获得1静意，每日一次（原：1时辰看2取1技巧）"
+    },
+    {
+      "change_id": "C08",
+      "target": "P11 汉江临泛",
+      "summary": "印证踪迹改为「临水或登高」"
+    },
+    {
+      "change_id": "C09",
+      "target": "P12 渭川田家",
+      "summary": "印证踪迹改为「会友或花木」"
+    },
+    {
+      "change_id": "C10",
+      "target": "T02 移步换景",
+      "summary": "补全所见不足3张时的裁定"
+    },
+    {
+      "change_id": "C11",
+      "target": "rules.info",
+      "summary": "明确手牌顺序没有规则意义"
+    },
+    {
+      "change_id": "C12",
+      "target": "E02 画卷",
+      "summary": "只有印证成功的二材景才能留画稿（得意之作才入画）"
+    },
+    {
+      "change_id": "C13",
+      "target": "rules.modes",
+      "summary": "通关门槛：标准 22分+4景 → 30分+5景；挑战 26分+5景 → 34分+6景（暂定，待真人校准）"
+    }
+  ]
+}

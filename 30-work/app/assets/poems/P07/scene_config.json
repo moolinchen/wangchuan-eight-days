@@ -1,0 +1,112 @@
+{
+  "schema": "wangchuan-landscape-scene/v1",
+  "sceneId": "P07_autumn_pavilion",
+  "poemId": "P07",
+  "isDefaultStage": true,
+  "sceneName": "秋曮瀑亭",
+  "subtitle": "青绿浅绛 · 瀑布亭台（纯空景）",
+  "sourceRef": "30-work/explore/T046_山水动态场景编辑器/assets/autumn_*",
+  "imageSize": {
+    "width": 1600,
+    "height": 686
+  },
+  "mapSize": {
+    "width": 800,
+    "height": 343
+  },
+  "depthSource": "depth-anything-v2-small + T046 manual brush",
+  "mistColor": [0.97, 0.88, 0.72],
+  "files": {
+    "color": "color.png",
+    "depth": "depth.png",
+    "flow": "flow.png",
+    "env": "env.png"
+  },
+  "framing": {
+    "mode": "cover",
+    "texWidth": 1600,
+    "texHeight": 686,
+    "coverFocusX": 0.5,
+    "coverFocusY": 0.5,
+    "targetAspects": [
+      { "id": "21:9", "width": 932, "height": 430 },
+      { "id": "19.5:9", "width": 852, "height": 393 },
+      { "id": "16:9", "width": 760, "height": 428 }
+    ]
+  },
+  "safeArea": {
+    "coordinateSpace": "screen-normalized",
+    "topUi": { "x": [0.0, 1.0], "y": [0.0, 0.22] },
+    "bottomUi": { "x": [0.0, 1.0], "y": [0.71, 1.0] },
+    "leftUi": { "x": [0.0, 0.12], "y": [0.18, 0.71] },
+    "rightUi": { "x": [0.89, 1.0], "y": [0.22, 0.71] },
+    "rightActionArc": { "x": [0.79, 1.0], "y": [0.60, 1.0] },
+    "stage": { "x": [0.14, 0.85], "y": [0.22, 0.71] }
+  },
+  "characterAnchors": {
+    "coordinateSpace": "screen-normalized",
+    "wangwei": {
+      "label": "主角王维",
+      "anchorX": 0.44,
+      "anchorXRange": [0.38, 0.48],
+      "anchorY": 0.69,
+      "heightRatio": 0.26,
+      "heightRatioRange": [0.24, 0.28],
+      "states": ["IDLE", "SOUNDTRACE", "MOONLIGHT", "WATERSIDE"],
+      "baselineDepth": 0.322,
+      "note": "中景临水石岸站位/坐位平台，脚底位于底部手牌安全线上方"
+    },
+    "companion": {
+      "label": "故友层",
+      "condition": "COMPANY",
+      "anchorX": 0.58,
+      "anchorXRange": [0.54, 0.63],
+      "anchorY": 0.69,
+      "heightRatio": 0.24,
+      "heightRatioRange": [0.22, 0.26],
+      "baselineDepth": 0.290,
+      "note": "COMPANY 踪迹触发出现，与王维形成中景对望构图并避开右侧装备槽与右下动作弧"
+    }
+  },
+  "depthSampling": {
+    "channel": "r",
+    "encoding": "uint8_normalized_0_to_1",
+    "farValue": 0.0,
+    "nearValue": 1.0,
+    "coordinateSpace": "screen-normalized",
+    "occlusionRule": "foreground_occludes_character_when_sceneDepth_gt_characterDepth",
+    "api": "sceneController.sampleDepthAtScreen(nx, ny)"
+  },
+  "layers": [
+    { "id": "depth", "name": "深度空间", "visible": true, "locked": false },
+    { "id": "waterfall", "name": "瀑布流向", "visible": true, "locked": false },
+    { "id": "lake", "name": "湖面波纹", "visible": true, "locked": false },
+    { "id": "foliage", "name": "树叶风场", "visible": true, "locked": false },
+    { "id": "mist", "name": "山岚云雾", "visible": true, "locked": false },
+    { "id": "light", "name": "暖灯光源", "visible": true, "locked": false }
+  ],
+  "params": {
+    "depthStrength": 0.64,
+    "orbitDeg": 3.8,
+    "breathing": true,
+    "waterSpeed": 0.68,
+    "flowAmpPx": 20,
+    "ripplePct": 72,
+    "shimmerAmp": 0.50,
+    "windSpeed": 1.10,
+    "windAmpPx": 3.4,
+    "mistPct": 78,
+    "mistSpeed": 1.05,
+    "mistDepthThresh": 0.50,
+    "lightPct": 72,
+    "lightSpeed": 0.90,
+    "rainPct": 0,
+    "dropPct": 0,
+    "windDir": 0.45,
+    "tod": 0.32,
+    "todEnabled": true,
+    "moonX": 0.21,
+    "moonY": 0.26,
+    "moonSize": 1.0
+  }
+}

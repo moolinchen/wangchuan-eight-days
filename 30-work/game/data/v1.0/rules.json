@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "ruleset_id": "wangchuan-1.0",
+  "days": 8,
+  "ap_per_day": 2,
+  "quiet": {
+    "start": 0,
+    "max": 2
+  },
+  "hand_limit": {
+    "imagery": 5,
+    "technique": 3
+  },
+  "seen_slots": 3,
+  "opening": {
+    "imagery": 4,
+    "technique": 2,
+    "mulligan_max": 2,
+    "equip_display": 3,
+    "equip_row": 3,
+    "poems_small": 3,
+    "poems_large": 3
+  },
+  "morning_technique_draw": 1,
+  "daily_limits": {
+    "poem": 1,
+    "invite": 1,
+    "tip": 1,
+    "weather_bonus": 1
+  },
+  "jiejing_uses_tip_limit": true,
+  "basic_actions": {
+    "caifeng": {
+      "ap": 1
+    },
+    "jingguan": {
+      "ap": 1,
+      "quiet": 1
+    },
+    "yingyao": {
+      "ap": 1,
+      "take": 2
+    },
+    "chengjing": {
+      "ap": 1
+    },
+    "zhiban": {
+      "ap": 1,
+      "pay_any_imagery": 1
+    },
+    "yandu": {
+      "ap": 1,
+      "view": 2,
+      "take": 1
+    }
+  },
+  "abilities": {
+    "guanzhao": {
+      "quiet_cost": 1
+    },
+    "kongming": null
+  },
+  "scoring": {
+    "verify_bonus": 2,
+    "company_cap": 3
+  },
+  "modes": {
+    "standard": {
+      "score": 22,
+      "poems": 4
+    },
+    "challenge": {
+      "score": 26,
+      "poems": 5
+    },
+    "serene": null
+  },
+  "max_score": 39,
+  "rng": {
+    "algorithm": "xorshift32",
+    "zero_seed_fix": 1831565813,
+    "seed_derivation": "sha256(utf8('ruleset_id|seed_text|stream'))[0:4] little-endian",
+    "streams": [
+      "imagery",
+      "technique",
+      "weather",
+      "invitation",
+      "poem",
+      "equipment"
+    ]
+  }
+}

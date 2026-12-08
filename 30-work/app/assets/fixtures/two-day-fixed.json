@@ -1,0 +1,108 @@
+{
+  "fixture_id": "两日双诗景_固定开局_v1.1",
+  "ruleset_id": "wangchuan-1.1",
+  "source": "承接V007固定开局，仅将第三个三材目标替换为P11、第二日天气设为流云，用于两诗连续流程验证",
+  "mode": "standard",
+  "reshuffle_seed": "FX-001-reshuffle",
+  "poems": [
+    "P01",
+    "P02",
+    "P03",
+    "P07",
+    "P08",
+    "P11"
+  ],
+  "opening_hand": [
+    "I_WOOD",
+    "I_SOUND",
+    "I_LIGHT",
+    "I_TRAVEL"
+  ],
+  "opening_seen": [
+    "I_LIGHT",
+    "I_WATER",
+    "I_HUMAN"
+  ],
+  "imagery_deck": [
+    "I_WATER",
+    "I_HUMAN",
+    "I_WOOD",
+    "I_WOOD",
+    "I_HUMAN",
+    "I_HUMAN",
+    "I_TRAVEL",
+    "I_LIGHT",
+    "I_WATER",
+    "I_LIGHT",
+    "I_SOUND",
+    "I_TRAVEL",
+    "I_TRAVEL",
+    "I_SOUND",
+    "I_WATER",
+    "I_WOOD",
+    "I_SOUND"
+  ],
+  "opening_technique": [
+    "A03",
+    "T04"
+  ],
+  "technique_deck": [
+    "A01",
+    "T03",
+    "A05",
+    "T01",
+    "T05",
+    "A04",
+    "A02",
+    "T06",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A06",
+    "T01",
+    "T02",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06"
+  ],
+  "equip_display": [
+    "E02",
+    "E01",
+    "E06"
+  ],
+  "equip_pick": "E06",
+  "equip_row": [
+    "E04",
+    "E05",
+    "E03"
+  ],
+  "equip_deck": [
+    "E01",
+    "E02"
+  ],
+  "weather": [
+    "W01",
+    "W03",
+    "W03",
+    "W02",
+    "W01",
+    "W02",
+    "W03",
+    "W04"
+  ],
+  "invitations": [
+    "N01",
+    "N05",
+    "N02",
+    "N03",
+    "N06",
+    "N04",
+    "N08",
+    "N07"
+  ]
+}

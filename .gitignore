@@ -1,0 +1,35 @@
+# ── 本地工作目录与非正式资产（严格忽略） ──
+00-brief/
+10-plan/
+40-review/
+50-versions/
+90-tmp/
+
+# 非正式工程 / 探索 / 旧原型 / 构建产物
+30-work/explore/
+30-work/visuals/
+30-work/demo/
+30-work/app/dist/
+node_modules/
+
+# ── 管理面板运行时锁、日志、历史备份与缓存 ──
+management/recovery/
+management/.server.lock
+management/.workbench.log
+management/__pycache__/
+__pycache__/
+*.pyc
+*.pyo
+
+# ── AI / Worktree 工具目录 ──
+.cindy-worktrees/
+.xdt-worktrees/
+.workbuddy/
+
+# ── 系统、编辑器与密钥卫生 ──
+.DS_Store
+*.log
+.env
+.env.*
+*.pem
+*.key

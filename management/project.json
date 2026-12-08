@@ -1,0 +1,2215 @@
+{
+  "schemaVersion": 1,
+  "templateVersion": "1.1.0",
+  "revision": 160,
+  "project": {
+    "name": "辋川八日",
+    "scope": "《辋川八日》王维题材单人卡牌游戏，平台为 Web（浏览器）。范围：规则引擎、卡牌数据、Web 可玩版、视觉与音效、引导与图鉴。规则依据 10-plan 规格书 v1.0 及经审核的修订说明。",
+    "acceptance": "1. 规则引擎通过结构校验、固定八日回归与附录B验收用例；2. Web 版可在浏览器完成完整八日对局，支持同种子重玩与存档；3. 真人试玩：标准模式首次通关率约 50%–70%，无长期无人使用的系统，无恒优开局器物；4. 视觉与玩法一致：分数、印证、静意、踪迹均有可见的画面表达。",
+    "next": "2026-11-14 3D水墨方案已终止并归档；用户确认的740个临时及非正式审核文件已删除（1,652,149,085字节）。完整工程、原始资料及正式历史证据保留，后续美术方向待重新确定。",
+    "kind": "游戏"
+  },
+  "tasks": [
+    {
+      "id": "T001",
+      "title": "整理卡牌数据并实现无界面规则引擎（含固定八日回归）",
+      "status": "完成",
+      "blocker": "",
+      "batchId": "T001_规则引擎与数值模拟"
+    },
+    {
+      "id": "T002",
+      "title": "v1.1 设计修订：静意出口、器物与锦囊调整、通关门槛",
+      "status": "完成",
+      "blocker": "",
+      "batchId": ""
+    },
+    {
+      "id": "T003",
+      "title": "Web 灰盒原型：接入引擎，可完整打一局",
+      "status": "完成",
+      "blocker": "",
+      "batchId": "T003_每局Demo"
+    },
+    {
+      "id": "T004",
+      "title": "负责人真人试玩：确认当前 v1.1 玩法与方案可行",
+      "status": "完成",
+      "blocker": "",
+      "batchId": ""
+    },
+    {
+      "id": "T005",
+      "title": "沿用原始青绿画风，重构尺寸布局并精修分层边缘",
+      "status": "进行中",
+      "blocker": "V007阶段通过；V008双诗景两日流程已实施待独立审核。真实iPhone、正式音乐、全八日及剩余美术未验收。",
+      "batchId": "T005_成景演出与规则接入"
+    },
+    {
+      "id": "T006",
+      "title": "规格书正文合入 v1.1 并补 v1.1 固定回归案例",
+      "status": "待办",
+      "blocker": "",
+      "batchId": ""
+    },
+    {
+      "id": "T007",
+      "title": "V006横屏游戏界面：iPhone 21:9优先、兼容16:9",
+      "status": "完成",
+      "blocker": "",
+      "batchId": "T007_横屏游戏构图"
+    },
+    {
+      "id": "T008",
+      "title": "V007将真实规则与成景演出接入自动适配横屏界面",
+      "status": "完成",
+      "blocker": "",
+      "batchId": "T008_横屏功能接入"
+    },
+    {
+      "id": "T009",
+      "title": "V008双诗景两日流程：竹里馆与汉江临泛共享真实对局",
+      "status": "完成",
+      "blocker": "",
+      "batchId": "T009_双诗景两日"
+    },
+    {
+      "id": "T010",
+      "title": "三维水墨背景：技术与美术方案、Blender工具核查",
+      "status": "完成",
+      "blocker": "方案研究完成；三维小样未制作。Blender及MCP插件已安装启用，MCP端到端连接与实机效果待验证。",
+      "batchId": ""
+    },
+    {
+      "id": "T011",
+      "title": "竹里馆三维水墨小样：竹影与墨聚成石",
+      "status": "完成",
+      "blocker": "V010首轮实现完成、待独立审核；人物/动态题诗/湿墨扩散未制作，真实iPhone未验证。",
+      "batchId": "T011_竹影聚墨"
+    },
+    {
+      "id": "T012",
+      "title": "依实际山水画重构竹里馆构图、皴法与竹叶笔势",
+      "status": "完成",
+      "blocker": "V011依实际画作重构的小样已实施，待美术审核；笔墨精度与真实iPhone未验收。",
+      "batchId": "T012_山水画重构"
+    },
+    {
+      "id": "T013",
+      "title": "风格与技术探索：竹里馆母图先行、再验证三维还原",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T013_竹林山水母图"
+    },
+    {
+      "id": "T014",
+      "title": "技术探索：以E母图匹配镜头、投射笔触并还原三维层次",
+      "status": "完成",
+      "blocker": "投射混合实验已留存，作为技术对照。用户明确希望真正三维场景，不将此实验视为全三维还原或最终效果通过。",
+      "batchId": "T014_E三维还原"
+    },
+    {
+      "id": "T015",
+      "title": "真正三维水墨探索：Blender原生竹石临水小景",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T015_原生三维水墨"
+    },
+    {
+      "id": "T016",
+      "title": "原生三维小景精修：竹叶疏密、石形咬合与顺岩皴染",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T016_竹石精修"
+    },
+    {
+      "id": "T017",
+      "title": "第三轮水墨笔意精修：细皴薄染与有粗细浓淡的勾线",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T017_水墨笔意精修"
+    },
+    {
+      "id": "T018",
+      "title": "多层设色贴图：岩面渐变、竹身纹理、粗笔竹节与石缝草",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T018_多层设色贴图"
+    },
+    {
+      "id": "T019",
+      "title": "对照E重构笔势、浓淡润染、雾气留白与真实水面",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T019_参考笔势与真水"
+    },
+    {
+      "id": "T020",
+      "title": "借鉴CIPR勾皴染：真实三维彩墨WebGL探索",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T020_勾皴染彩墨移植"
+    },
+    {
+      "id": "T021",
+      "title": "石形折角与勾线自然化：G至H对照",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T021_石形与勾线精修"
+    },
+    {
+      "id": "T022",
+      "title": "石肩收敛与勾线适度加重：H至I对照",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T022_石肩与墨线回调"
+    },
+    {
+      "id": "T023",
+      "title": "墨线起收笔与粗细浓淡变化：I至J对照",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T023_起收笔与墨线变化"
+    },
+    {
+      "id": "T024",
+      "title": "J材质完整小景整体展示",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T024_整体观感"
+    },
+    {
+      "id": "T025",
+      "title": "竹墨与叶尖起收：K整体效果",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T025_竹墨与叶尖起收"
+    },
+    {
+      "id": "T026",
+      "title": "叶组墨阶与竹节塑形：L整体效果",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T026_叶组墨阶与竹节塑形"
+    },
+    {
+      "id": "T027",
+      "title": "青绿竹色与亮节：M整体效果",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T027_青绿竹色与亮节"
+    },
+    {
+      "id": "T028",
+      "title": "层叠青绿山石：N整体效果",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T028_层叠青绿山石"
+    },
+    {
+      "id": "T029",
+      "title": "M山石轻调：M基础轻调",
+      "status": "完成",
+      "blocker": "2026-11-13 用户确认整体风格作为后续扩展基准。仅美术方向确认；仍为探索，不等同正式版本验收或游戏采用。",
+      "batchId": "T029_M山石轻调"
+    },
+    {
+      "id": "T030",
+      "title": "以E母图扩展完整三维构图，沿用M轻调画风",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T030_E完整构图"
+    },
+    {
+      "id": "T031",
+      "title": "以E画面逐物重建并进行灰模叠图核对",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T031_E逐物灰模"
+    },
+    {
+      "id": "T032",
+      "title": "竹干弧势、中远景连岸与右岸连续地表修正",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T032_弯竹与连续陆地"
+    },
+    {
+      "id": "T033",
+      "title": "按绿线修正竹梢外压走势",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T033_竹梢外压"
+    },
+    {
+      "id": "T034",
+      "title": "顺外压竹势调整叶团疏密与体积",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T034_竹叶聚散"
+    },
+    {
+      "id": "T035",
+      "title": "删除横枝并重建簇生竹林、根部草灌及后层剪影",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T035_簇生竹林"
+    },
+    {
+      "id": "T036",
+      "title": "打散等形竹簇，交错小簇大簇与连续竹带",
+      "status": "完成",
+      "blocker": "2026-11-13 用户明确灰模通过，作为后续几何与构图基准；彩墨、人物、动画和游戏采用尚未验收。",
+      "batchId": "T036_竹林错落"
+    },
+    {
+      "id": "T037",
+      "title": "锁定已通过灰模，铺整体彩墨材质与真实水光",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T037_整体彩墨"
+    },
+    {
+      "id": "T038",
+      "title": "用Blender按用户参考图还原整体彩墨（材质、雾、水、纸底）",
+      "status": "完成",
+      "blocker": "已终止（2026-11-21 用户确认放弃三维水墨方案；工程已归档并剥离出30-work，未正式采用。归档：50-versions/三维水墨方案归档_20261114/原工程_已剥离/）",
+      "batchId": "T038_Blender彩墨还原"
+    },
+    {
+      "id": "T040",
+      "title": "P02/P11 双景 v2 分层最小验证",
+      "status": "进行中",
+      "blocker": "独立目录已实现；node 自测 78/78；HTTP 冒烟（项目根）已通过；浏览器/真机/FPS 未测，待独立审核。CLI 无 add-batch，本任务暂不绑定批次。",
+      "batchId": ""
+    },
+    {
+      "id": "T041",
+      "title": "风格探索（独立实验）：青绿浅绛山水多时段横幅效果图",
+      "status": "进行中",
+      "blocker": "仅风格探索，未定性为项目正式画风；已完成 v2 对比页（含强化毛笔笔触与唐风二次元人物融入，v2-03/04因生图503限流待补），隔离于 30-work/explore/T041_青绿山水风格探索/，待审阅。",
+      "batchId": "T041_青绿山水风格探索"
+    },
+    {
+      "id": "T043",
+      "title": "技术探索（物理隔离）：五层 PNG + 深度图微视差 Shader 对比验证",
+      "status": "进行中",
+      "blocker": "已上线隔离对比页（http://127.0.0.1:8040/30-work/explore/T043_深度图微视差验证/index.html），待用户实际拖动卷帘与参数体验后决定取舍。",
+      "batchId": "T043_深度图微视差验证"
+    },
+    {
+      "id": "T044",
+      "title": "技术探索（物理隔离）：单张整图深度视差与自动撕边 LDI 对照",
+      "status": "进行中",
+      "blocker": "已上线隔离对比页（http://127.0.0.1:8040/30-work/explore/T044_单图视差与拉丝验证/index.html），可拖动卷帘对比纯单图拉丝 vs 自动撕边 LDI。",
+      "batchId": "T044_单图视差与拉丝验证"
+    },
+    {
+      "id": "T045",
+      "title": "技术探索（物理隔离）：单图水流/树叶动态 Shader 与辅助画笔工具 Demo",
+      "status": "进行中",
+      "blocker": "已完成单图水/树/域扭曲飘忽山岚/暖灯呼吸/错落斜雨与屏幕水滴/清昼金昏月夜深度重打光验证；后续独立工具重构移交 T046 新会话。",
+      "batchId": "T045_单图水树动态与画笔工具"
+    },
+    {
+      "id": "T046",
+      "title": "独立工具探索（物理隔离）：山水动态场景编辑器（离线深度图+分图层笔刷+浅色工作台）",
+      "status": "进行中",
+      "blocker": "已完成 v2 选中驱动交互重构与持久化闭环，并修正雨丝斜度与云雾飘向的统一物理风向（支持 -100%~+100% 及 ←/↓/→ 快捷调节，同步驱动雨丝、云雾与树风），升级雨丝为四层每滴独立随机粗细/斜度/长度+亚像素抗锯齿；Chrome Headless 实拍与像素位移验证全通过。",
+      "batchId": "T046_山水动态场景编辑器"
+    },
+    {
+      "id": "T039",
+      "title": "正式界面工程 v0.1：搬移 V008 骨架并接回正本引擎",
+      "status": "完成",
+      "blocker": "",
+      "batchId": ""
+    },
+    {
+      "id": "T048",
+      "title": "补完整动作与横屏交互：八日对局、全动作接通、8 种选择器",
+      "status": "完成",
+      "blocker": "",
+      "batchId": ""
+    },
+    {
+      "id": "T049",
+      "title": "补完整文本与提示层：十二首诗原文、邀约与踪迹场景句、不可用原因整句提示",
+      "status": "完成",
+      "blocker": "",
+      "batchId": ""
+    },
+    {
+      "id": "T050",
+      "title": "交互界面重做：v0.5 定稿卡牌游戏范式重构与本地存档接入",
+      "status": "完成",
+      "blocker": "",
+      "batchId": ""
+    },
+    {
+      "id": "T051",
+      "title": "接 T046 一景：正式工程接入动态山水渲染管线、多画幅与四天气联动",
+      "status": "完成",
+      "blocker": "",
+      "batchId": ""
+    },
+    {
+      "id": "T042",
+      "title": "配置 Git 版本管理、公开仓库与 GitHub Pages 自动部署流程",
+      "status": "完成",
+      "blocker": "",
+      "batchId": ""
+    }
+  ],
+  "versions": [
+    {
+      "id": "V001",
+      "taskId": "T002",
+      "label": "v1.1 设计修订稿",
+      "paths": "10-plan/辋川八日_v1.1_设计修订说明.md\n30-work/game/data/v1.1/cards.json\n30-work/game/data/v1.1/rules.json",
+      "note": "13 项改动 C01–C13；附 v1.0/v1.1 模拟对比"
+    },
+    {
+      "id": "V002",
+      "taskId": "T005",
+      "label": "三情景高保真界面示意图 v0.1",
+      "paths": "30-work/visuals/T005_v001/01_晴日采风.png\n30-work/visuals/T005_v001/02_月下成景确认.png\n30-work/visuals/T005_v001/03_八日成卷.png",
+      "note": "基于待审核 v1.1 规则的横向 Web 视觉提案；晴日采风、月下成景确认、八日终局展卷。1536×1024；生成插画后精排费用、配方、分数，非实际可玩截图。"
+    },
+    {
+      "id": "V003",
+      "taskId": "T003",
+      "label": "每局 Demo v0.1（灰盒，可完整打一局）",
+      "paths": "30-work/demo/dist/辋川八日_demo_v0.1.html",
+      "note": "B 方案：直接调用 v1.1 规则引擎与数据，规则不删减；随机种子可重开同局；电脑横屏。目标辅助（今日卷首、诗景今日提示、剩余可达上限与成卷/佳卷/全卷三档、天气记牌）可开关，默认关=现状设计。单文件 HTML 已内含全部源码；源码在 30-work/demo/src，后续修改须输出新文件名并登记新版本。自测：会话层 200 局重放与直接执行一致；浏览器真实点击 8 局无报错。"
+    },
+    {
+      "id": "V004",
+      "taskId": "T005",
+      "label": "竹里馆场景布局与近景边缘小样 v0.1",
+      "paths": "30-work/visuals/T005_v004/竹里馆_场景布局小样_v0.1.html\n30-work/visuals/T005_v004\n40-review/T005_竹里馆场景小样",
+      "note": "沿用用户提供 HTML 的美术；手机/电脑重排，近景透明修复和原图对照；固定状态选诗/成景试验，未接完整引擎。书法与合成拨弦为节奏占位。详见审核说明及 manifest，实施完成待审核。"
+    },
+    {
+      "id": "V005",
+      "taskId": "T005",
+      "label": "竹里馆真实结算与逐笔成景演出 v0.2",
+      "paths": "30-work/visuals/T005_v005/竹里馆_成景演出_v0.2.html\n30-work/visuals/T005_v005\n40-review/T005_成景演出与规则接入",
+      "note": "承接暂时通过的V004；v1.1引擎真实抚琴取牌/扣费/成景，全文20字168笔，原创合成拨弦短曲；暂停/跳过/重看和环境快照。局部切片，非完整八日；音乐听感与真实iPhone仍待审核。"
+    },
+    {
+      "id": "V006",
+      "taskId": "T007",
+      "label": "21:9与16:9横屏游戏界面构图审核版",
+      "paths": "30-work/visuals/T007_v006/辋川八日_V006_横屏构图.html\n30-work/visuals/T007_v006\n40-review/T007_横屏游戏构图",
+      "note": "iPhone横屏优先，场景铺满、紧凑状态栏、底部手牌与技巧、侧边诗卷、局部成景面板；手机竖屏可看两图。构图试览未迁入V005引擎/声音/逐笔演出，待构图确认后迁移。真实iPhone尚待实机验收。"
+    },
+    {
+      "id": "V007",
+      "taskId": "T008",
+      "label": "自动适配横屏：真实规则与逐笔成景演出版",
+      "paths": "30-work/visuals/T008_v007/辋川八日_V007_横屏规则演出版.html\n30-work/visuals/T008_v007\n40-review/T008_横屏功能接入",
+      "note": "在V006一套自动适配布局接入V005真实引擎、取牌/选材/成景、20字168笔和合成短曲。保留对局的画幅切换、旋转暂停、顶部随时静音、重开确认。仍是一首诗固定开局切片；真实iPhone、完整八日与正式配乐未验收。"
+    },
+    {
+      "id": "V008",
+      "taskId": "T009",
+      "label": "竹林与江天：双诗景两日真实流程",
+      "paths": "30-work/visuals/T009_v008/辋川八日_V008_双诗景两日版.html\n30-work/visuals/T009_v008\n40-review/T009_双诗景两日",
+      "note": "竹里馆/汉江临泛共享一个session，真实日末晨起与资源承接，支持正反顺序；两种取景与合成主题、60字全文逐笔、历史环境回看、两日小结。21组规则及20项浏览器流程通过；仍为两日实验，非完整八日或正式音乐/实机验收。"
+    },
+    {
+      "id": "V009",
+      "taskId": "T010",
+      "label": "三维水墨技术与美术提案 v1",
+      "paths": "40-review/T010_三维水墨技术方案/三维水墨方案_v1.html\n40-review/T010_三维水墨技术方案/三维水墨方案_v1.md",
+      "note": "研究方案，非运行小样；Blender 5.2及MCP 1.8已安装启用，MCP连通待验证。首轮建议竹里馆完整镜头，待审核。"
+    },
+    {
+      "id": "V010",
+      "taskId": "T011",
+      "label": "竹里馆三维水墨首样：竹影与墨聚成石",
+      "paths": "30-work/visuals/T011_v010/竹里馆_竹影聚墨_v010_审核.html\n30-work/visuals/T011_v010\n40-review/T011_竹影聚墨/阶段_14.png\n40-review/T011_竹影聚墨",
+      "note": "14秒真实Three.js/WebGL演出，Blender生成石组与叶片；暂停/重播/拖动与墨风参数。无人物、动态题诗或游戏接入；真实iPhone与最终视觉待验收。"
+    },
+    {
+      "id": "V011",
+      "taskId": "T012",
+      "label": "竹里馆山水临意：马远构图与墨竹笔势",
+      "paths": "30-work/visuals/T012_v011/竹里馆_山水临意_v011.html\n30-work/visuals/T012_v011\n40-review/T012_山水画重构/阶段_14.png\n40-review/T012_山水画重构\n00-brief/T012_山水画参考",
+      "note": "依实际画作改编而非原作复原：一角构图、浅空间、勾皴与原画岩石墨迹密度；内置原画对照。固定观画视角，非自由绕看完整场景。笔墨质量及真实设备待审核。"
+    },
+    {
+      "id": "V012",
+      "taskId": "T040",
+      "label": "P02/P11 双景 v2 分层最小验证",
+      "paths": "30-work/visuals/T040_双景分层最小验证/index.html\n30-work/visuals/T040_双景分层最小验证/README.md\n40-review/T040_双景分层最小验证/审核说明.md",
+      "note": "独立目录订阅真实 v1.1 快照与 box v2 墨晕；固定种子 T040-v2-minval-514。自测与 HTTP 冒烟见 90-tmp/T040_双景分层最小验证。审核保持待审；浏览器/真机/FPS 未测。"
+    },
+    {
+      "id": "V013",
+      "taskId": "T040",
+      "label": "P02/P11 双景桌面窗口适配",
+      "paths": "30-work/visuals/T040_v013_桌面窗口适配/index.html\n30-work/visuals/T040_v013_桌面窗口适配/README.md\n30-work/visuals/T040_v013_桌面窗口适配/src/app.js\n30-work/visuals/T040_v013_桌面窗口适配/src/viewport.js\n40-review/T040_v013_桌面窗口适配/审核说明.md",
+      "note": "修 V012 方向门禁拦截桌面：CSS #rotate display:flex 覆盖 hidden；不以 orientation/视口比例识别手机。独立目录，不覆盖 V012。真 Chrome 已测普通桌面/近方窄窗/16:9/21:9。"
+    },
+    {
+      "id": "V014",
+      "taskId": "T040",
+      "label": "P02/P11 双景桌面 UI 重排",
+      "paths": "30-work/visuals/T040_v014_桌面UI重排/index.html\n30-work/visuals/T040_v014_桌面UI重排/README.md\n30-work/visuals/T040_v014_桌面UI重排/src/app.js\n30-work/visuals/T040_v014_桌面UI重排/src/renderer.js\n30-work/visuals/T040_v014_桌面UI重排/src/viewport.js\n40-review/T040_v014_桌面UI重排/审核说明.md",
+      "note": "桌面工具/状态移出画心，900x1000 不再叠层；contain 不拉伸，窄窗可纵向滚动。跳过后保留重播面板。不覆盖 V013。真 Chrome 74/74。"
+    },
+    {
+      "id": "V015",
+      "taskId": "T040",
+      "label": "P02/P11 双景预乘、回看绑定与边区裁切",
+      "paths": "30-work/visuals/T040_v015_预乘回看边区/index.html\n30-work/visuals/T040_v015_预乘回看边区/README.md\n30-work/visuals/T040_v015_预乘回看边区/src/app.js\n30-work/visuals/T040_v015_预乘回看边区/src/renderer.js\n30-work/visuals/T040_v015_预乘回看边区/src/shaders.js\n30-work/visuals/T040_v015_预乘回看边区/src/visual-adapter.js\n30-work/visuals/T040_v015_预乘回看边区/src/viewport.js\n40-review/T040_v015_预乘回看边区/审核说明.md",
+      "note": "修预乘近景增益、回看绑定 performance.pid、雾绢雨仅在 9:16 画幅内。独立目录不覆盖 V014。横屏铺满未解决。node 93/93，真 Chrome 28/28。规则哈希未变。"
+    },
+    {
+      "id": "V016",
+      "taskId": "T039",
+      "label": "V016 正式界面工程 v0.1：V008 骨架接回正本引擎",
+      "paths": "30-work/app/index.html\n30-work/app/src/app.js\n30-work/app/src/session.js\n30-work/app/src/story.js\n30-work/app/src/performance.js\n30-work/app/build.mjs\n30-work/app/tests/selftest.mjs\n30-work/app/tests/containment.mjs\n30-work/app/dist/辋川八日_正式工程_v0.1.html\n30-work/app/dist/build-manifest.json\n40-review/T047_正式界面工程/审核说明.md\n10-plan/正式工程结构与收官方案_v0.1.md",
+      "note": "搬移 V008 界面骨架至 30-work/app，引擎与数据改引用 30-work/game 正本；玩法/布局/美术未改。selftest 21组、containment 通过，产物四项哈希与正本一致。真实iPhone/FPS/完整动作未测。任务编号 T039 为新建，与 30-work/visuals/T039_三维水墨归档 目录无关。"
+    },
+    {
+      "id": "V017",
+      "taskId": "T048",
+      "label": "V017 全动作与横屏交互 v0.2",
+      "paths": "30-work/app/index.html\n30-work/app/src/app.js\n30-work/app/src/ui.js\n30-work/app/src/run.js\n30-work/app/src/session.js\n30-work/app/src/story.js\n30-work/app/src/performance.js\n30-work/app/build.mjs\n30-work/app/tests/selftest.mjs\n30-work/app/tests/containment.mjs\n30-work/app/README.md\n30-work/app/dist/辋川八日_正式工程_v0.2.html\n30-work/app/dist/build-manifest.json\n40-review/T048_全动作横屏交互/审核说明.md\n10-plan/横屏交互信息架构_v0.1.md",
+      "note": "八日对局 + 全动作接通 + 8 种引擎选择器全部有界面落点；横屏按三常驻＋更多、所见常驻但分离、左列 6 枚小印落地。selftest 52 组（原 21 组保留）、containment 通过、无头 Chrome 界面冒烟通过。规则未改，引擎与数据仍 import 自 30-work/game。除 P02/P11 外无题诗演出，无存档，背景与人物层未做。"
+    },
+    {
+      "id": "V018",
+      "taskId": "T049",
+      "label": "V018 文本与提示层 v0.3",
+      "paths": "30-work/app/index.html\n30-work/app/src/app.js\n30-work/app/src/ui.js\n30-work/app/src/text.js\n30-work/app/assets/texts.json\n30-work/app/build.mjs\n30-work/app/tests/selftest.mjs\n30-work/app/README.md\n30-work/app/dist/辋川八日_正式工程_v0.3.html\n30-work/app/dist/build-manifest.json\n40-review/T049_文本与提示层/审核说明.md\n10-plan/文本与提示层_v0.1.md",
+      "note": "第 3 步文本与提示层：十二首诗原文+释义、八张邀约场景句、六种踪迹说明、不可用原因整句提示；顺带修复浮层可见性缺陷（V016/V017 菜单类浮层高度为 0）。规则与数值未改。selftest 61 组、containment 通过、产物 5,793,545 bytes / b43b8eb6…d02c、无头 Chrome 冒烟通过。真机未测；除 P02/P11 外无题诗演出。"
+    },
+    {
+      "id": "V019",
+      "taskId": "T050",
+      "label": "V019 交互界面重做 v0.4（v0.5定稿卡牌范式+本地存档）",
+      "paths": "30-work/app/index.html\n30-work/app/src/app.js\n30-work/app/src/ui.js\n30-work/app/src/icons.js\n30-work/app/src/save.js\n30-work/app/src/run.js\n30-work/app/build.mjs\n30-work/app/tests/selftest.mjs\n30-work/app/README.md\n30-work/app/dist/辋川八日_正式工程_v0.4.html\n30-work/app/dist/build-manifest.json\n40-review/T050_交互界面重做/审核说明.md\n10-plan/正式工程结构与收官方案_v0.3.md",
+      "note": "第 4 步交互界面重做：按负责人拍板的 v0.5 定稿重构九区卡牌横屏界面并接通本地存档（继续前卷）。selftest 63 组全通、containment 与 --release 双通（4 项哈希与 30-work/game 正本一致）、产物 5,855,458 bytes / sha256 12ef9fc0…7e9f；无头 Chrome 实测 19.5:9 / 21:9 / 16:9 零重叠、零<11px小字、装备详情与置办分流、无时辰切结束今日、强刷读档恢复逐字段一致且 0 报错。真机与 T046 动态景接入留待后续步骤。"
+    },
+    {
+      "id": "V020",
+      "taskId": "T051",
+      "label": "V020 接 T046 一景 v0.5（P07 动态山水+Cover多画幅+四天气联动+WebP构建）",
+      "paths": "30-work/app/dist/辋川八日_正式工程_v0.5.html\n30-work/app/dist/build-manifest.json\n30-work/app/assets/poems/P07/scene_config.json\n40-review/T051_接T046一景/T051_验收与评估报告.md",
+      "note": "第5步接T046一景（P07秋曮瀑亭纯空景，color构建期转WebP q88，depth/flow/env无损PNG）；64组selftest、containment --release及无头Chrome三画幅四天气真WebGL实拍全通；待负责人审阅。"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "R001",
+      "versionId": "V001",
+      "status": "通过",
+      "issues": "负责人完成数局当前 Demo 试玩后确认 v1.1 通过，保留玩法、难度、空明、研读和器物规则。已核对 Demo 内嵌数据与 V001 一致。",
+      "evidence": "40-review/accepted/V001_V003_20261110_负责人试玩确认.md"
+    },
+    {
+      "id": "R002",
+      "versionId": "V002",
+      "status": "退回",
+      "issues": "负责人反馈当前界面风格与交互不满意，需要重新探索视觉与交互，旧提案保留作历史，不作为后续界面基线。",
+      "evidence": "40-review/accepted/20261110_玩法可行与界面重构确认.md"
+    },
+    {
+      "id": "R003",
+      "versionId": "V003",
+      "status": "通过",
+      "issues": "负责人已试玩数局，认可当前灰盒玩法及难度；通过范围限当前 Demo 的玩法体验，完整产品验收及多人统计仍待完成。",
+      "evidence": "40-review/accepted/V001_V003_20261110_负责人试玩确认.md"
+    },
+    {
+      "id": "R004",
+      "versionId": "V004",
+      "status": "通过",
+      "issues": "负责人暂时通过，允许推进下一轮。仅确认本轮布局和画风试验可作基线；真实设备、逐笔书法、正式配乐及完整规则仍待验证，不是最终验收。",
+      "evidence": "40-review/accepted/V004_20261110_暂时通过.md"
+    },
+    {
+      "id": "R005",
+      "versionId": "V005",
+      "status": "退回",
+      "issues": "2026-11-21 用户退回：早期功能原型，布局与画幅问题已由通过的V007横屏版取代，不再单独审核。",
+      "evidence": ""
+    },
+    {
+      "id": "R006",
+      "versionId": "V006",
+      "status": "通过",
+      "issues": "负责人确认同一界面自动适配方案没有问题，授权接回V005功能。仅为横屏布局及适配方案阶段通过，不包含真实iPhone、完整游戏或最终美术验收。",
+      "evidence": "40-review/accepted/V006_20261111_横屏自动适配确认.md"
+    },
+    {
+      "id": "R007",
+      "versionId": "V007",
+      "status": "通过",
+      "issues": "负责人认为V007差不多可以并授权继续，以当前横屏真实规则与演出集成作阶段基线；非最终产品、真实设备、正式音乐或全部美术验收。",
+      "evidence": "40-review/accepted/V007_20261111_阶段通过.md"
+    },
+    {
+      "id": "R008",
+      "versionId": "V008",
+      "status": "退回",
+      "issues": "历史双诗景验证壳，已完成验证使命并冻结于只读目录 30-work/visuals/T009_v008/；两日演练与后续演进已收口至正式工程 30-work/app/（V019 阶段通过），本版不再作为正式版本验收，原件留存。",
+      "evidence": ""
+    },
+    {
+      "id": "R009",
+      "versionId": "V009",
+      "status": "通过",
+      "issues": "用户明确通过方案，授权先制作竹里馆竹影与墨聚成石小样；不含小样验收。",
+      "evidence": "40-review/T011_竹影聚墨/V009_方案确认.md"
+    },
+    {
+      "id": "R010",
+      "versionId": "V010",
+      "status": "退回",
+      "issues": "技术方案认可，但整体不像山水画；依据真实画作重做构图和笔触。",
+      "evidence": "40-review/T012_山水画重构/V010_美术反馈.md"
+    },
+    {
+      "id": "R011",
+      "versionId": "V011",
+      "status": "退回",
+      "issues": "2026-11-21 用户确认放弃三维水墨方案，该版为3D小样，不再继续；工程已归档（50-versions/三维水墨方案归档_20261114），不作正式采用。",
+      "evidence": ""
+    },
+    {
+      "id": "R012",
+      "versionId": "V012",
+      "status": "退回",
+      "issues": "2026-11-21 用户退回：被后续迭代取代（V012→V013→V014→V015），仅作历史保留。",
+      "evidence": ""
+    },
+    {
+      "id": "R013",
+      "versionId": "V013",
+      "status": "退回",
+      "issues": "2026-11-21 用户退回：被后续迭代取代（V012→V013→V014→V015），仅作历史保留。",
+      "evidence": ""
+    },
+    {
+      "id": "R014",
+      "versionId": "V014",
+      "status": "退回",
+      "issues": "2026-11-21 用户退回：被后续迭代取代（V012→V013→V014→V015），仅作历史保留。",
+      "evidence": ""
+    },
+    {
+      "id": "R015",
+      "versionId": "V015",
+      "status": "退回",
+      "issues": "旧 9:16 竖版五层 PNG 分层方案横屏铺满未解决，正式背景路线已切换至 T046 动态场景管线；本版预乘/回看/裁切修复留存于只读目录 30-work/visuals/T040_v015_预乘回看边区/ 供技术参考，不作为正式版本通过。",
+      "evidence": ""
+    },
+    {
+      "id": "R016",
+      "versionId": "V016",
+      "status": "退回",
+      "issues": "建工程与接回 30-work/game 正本引擎目标已达成并完整继承至 V019，但本版存在菜单/规则/日志/诗卷/结算浮层高度为 0（打开不可见）缺陷且已被 V019 取代；原产物与 50-versions 快照留存。",
+      "evidence": ""
+    },
+    {
+      "id": "R017",
+      "versionId": "V017",
+      "status": "退回",
+      "issues": "全动作与 8 种选择器能力已完整继承至 V019，但本版存在浮层高度为 0 缺陷且旧横屏交互布局（左列 6 小印、所见占去安全区、7–10px 小字）已由负责人否定并在 T050 重做，已被 V019 取代。",
+      "evidence": ""
+    },
+    {
+      "id": "R018",
+      "versionId": "V018",
+      "status": "退回",
+      "issues": "十二首诗文本与提示层及浮层高度为 0 修复已完整继承至 V019，但本版旧网页式交互界面已由负责人判定不采纳并由 V019（v0.5 卡牌范式重构）取代。",
+      "evidence": ""
+    },
+    {
+      "id": "R019",
+      "versionId": "V019",
+      "status": "通过",
+      "issues": "负责人真人试玩阶段通过：核心交互范式、本地存档与整体可玩性达标，安全区与人物锚点定稿，正式解锁第 5 步（接 T046 一景）。存在若干体验细节微调项，不影响可玩性，后续单开微调任务处理。",
+      "evidence": "40-review/T050_交互界面重做/审核说明.md"
+    },
+    {
+      "id": "R020",
+      "versionId": "V020",
+      "status": "通过",
+      "issues": "负责人审核通过：P07（秋曮瀑亭）T046 动态山水渲染管线接入正式工程，三画幅 Cover 无黑边、四天气与月夜联动正常、color 构建期转 WebP 体积评估达标，safeArea/characterAnchors/深度采样接口齐备，正式解锁第 6 步（人物层遮挡实验）。",
+      "evidence": "40-review/T051_接T046一景/T051_验收与评估报告.md"
+    }
+  ],
+  "deliveries": [],
+  "settlements": [],
+  "batches": [
+    {
+      "id": "T001_规则引擎与数值模拟",
+      "purpose": "规则引擎批量模拟的输出（JSON 与汇总表），用于 v1.0 / v1.1 对比",
+      "source": "在 30-work/game 下运行 node tools/simulate.js 可重建",
+      "paths": "90-tmp/T001_规则引擎与数值模拟",
+      "retained": "10-plan/辋川八日_v1.1_设计修订说明.md",
+      "status": "进行中",
+      "blocker": "",
+      "unique": false,
+      "running": false
+    },
+    {
+      "id": "T003_每局Demo",
+      "purpose": "每局 Demo 的浏览器自测截图与日志",
+      "source": "在 30-work/demo 下运行 node tools/build.mjs 后用浏览器自测可重建",
+      "paths": "90-tmp/T003_每局Demo",
+      "retained": "30-work/demo",
+      "status": "待确认",
+      "blocker": "",
+      "unique": false,
+      "running": false
+    },
+    {
+      "id": "T005_竹里馆场景小样",
+      "purpose": "手机/电脑布局截图、交互检查及审核说明；另存后续检查日志",
+      "source": "原始需求 HTML 提取素材；内置生图修复近景；使用 30-work/visuals/T005_v004 的单文件在浏览器重现",
+      "paths": "40-review/T005_竹里馆场景小样\n90-tmp/T005_竹里馆场景小样",
+      "retained": "30-work/visuals/T005_v004",
+      "status": "待确认",
+      "blocker": "V004阶段性暂时通过，保留原始依据和未完成检查，未授权清理。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T005_成景演出与规则接入",
+      "purpose": "V005真实结算、全文逐笔题诗和声音试验审核截图及检查日志",
+      "source": "node 30-work/visuals/T005_v005/selftest.mjs；打开对应单文件HTML在浏览器重复操作",
+      "paths": "40-review/T005_成景演出与规则接入\n90-tmp/T005_成景演出与规则接入",
+      "retained": "30-work/visuals/T005_v005",
+      "status": "待确认",
+      "blocker": "V005待用户体验；合成短曲非正式配乐，真实设备待验证",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T007_横屏游戏构图",
+      "purpose": "V006两画幅构图、选材截图及布局几何检查",
+      "source": "30-work/visuals/T007_v006/build.py打包；浏览器切换画幅和试览状态截图重建",
+      "paths": "40-review/T007_横屏游戏构图\n90-tmp/T007_横屏游戏构图",
+      "retained": "30-work/visuals/T007_v006",
+      "status": "待确认",
+      "blocker": "待构图审核和真实iPhone验证；当前不含真实规则与演出",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T008_横屏功能接入",
+      "purpose": "V007横屏真实规则接入、流程/画幅/旋转/声音检查及审核截图",
+      "source": "node 30-work/visuals/T008_v007/selftest.mjs；对应单文件浏览器体验与截图",
+      "paths": "40-review/T008_横屏功能接入\n90-tmp/T008_横屏功能接入",
+      "retained": "30-work/visuals/T008_v007",
+      "status": "待确认",
+      "blocker": "V007待用户审核；真实iPhone和音乐听感未验收",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T009_双诗景两日",
+      "purpose": "双诗景连续结算、跨日、回看、60字笔顺及四画幅检查和截图",
+      "source": "node 30-work/visuals/T009_v008/selftest.mjs；打开对应单文件，在浏览器按建议顺序体验",
+      "paths": "40-review/T009_双诗景两日\n90-tmp/T009_双诗景两日",
+      "retained": "30-work/visuals/T009_v008",
+      "status": "待确认",
+      "blocker": "V008待用户体验；两日片段非完整八日，真实iPhone和听感未验收",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T011_竹影聚墨",
+      "purpose": "竹影与墨聚成石的三维水墨镜头小样",
+      "source": "Blender程序建模与原创GLSL；依赖固定在工程内，可由脚本重建",
+      "paths": "40-review/T011_竹影聚墨\n90-tmp/T011_竹影聚墨",
+      "retained": "30-work/visuals/T011_v010",
+      "status": "待确认",
+      "blocker": "V010待用户反馈；审核图与过程视频需保留。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T012_山水画重构",
+      "purpose": "以实际山水画重做三维构图与笔触",
+      "source": "博物馆画作参考；保留原图与来源，新版工程重建",
+      "paths": "40-review/T012_山水画重构\n90-tmp/T012_山水画重构",
+      "retained": "00-brief/T012_山水画参考\n30-work/visuals/T012_v011",
+      "status": "待确认",
+      "blocker": "保留画作参考、纹理来源与独立版本；待用户判断山水画观感。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T013_竹林山水母图",
+      "purpose": "风格探索：先生成竹林山水母图候选，再以选定画面约束三维还原；不是正式版本",
+      "source": "用户三张参考+内置image_gen生成A–E；用户已确认E风格方向。保留原图、提示词与风格确认说明",
+      "paths": "40-review/T013_竹林山水母图\n90-tmp/T013_竹林山水母图",
+      "retained": "00-brief/T013_竹林山水母图",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T013_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T014_E三维还原",
+      "purpose": "以E为视觉基准验证相机匹配、三维几何与绘画投射；技术探索，不作正式版本",
+      "source": "E原图保持不变；内置image_gen补底；Blender生成13个网格共15608三角形，Three.js投射与合成。工程、提示词、几何、纹理、依赖及验证结果完整保留。",
+      "paths": "40-review/T014_E三维还原\n90-tmp/T014_E三维还原",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T014_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T015_原生三维水墨",
+      "purpose": "Blender原生真正三维竹石临水小景：灰模、多角度、水墨材质和真实枝叶风动",
+      "source": "Blender原生三维模型、7组骨骼、对象UV/物体坐标水墨材质；两张专用材质图由内置image_gen生成，E只作外部美术参考；完整Blend和脚本保留",
+      "paths": "40-review/T015_原生三维水墨\n90-tmp/T015_原生三维水墨",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T015_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T016_竹石精修",
+      "purpose": "在原有7丛竹、5石与岸线小景内精修叶组疏密、石形咬合与顺岩皴染，保留A对照",
+      "source": "由T015派生，复用两张对象表面纹理；同机位精修叶组、破顶石形、UV皴向、贴面断皴；A工程和证据未改写",
+      "paths": "40-review/T016_竹石精修\n90-tmp/T016_竹石精修",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T016_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T017_水墨笔意精修",
+      "purpose": "第三轮仅精修细腻笔意、表面皴染与水墨勾线，完整保持B场景几何、布局和镜头",
+      "source": "直接读取B的Blend，保持全部网格UV与骨骼；顶点薄染、专用灰度皴笔UV蒙版与Freestyle笔锋勾线。两张笔触蒙版由内置image_gen生成并打包，提示词和旧B均保留。",
+      "paths": "40-review/T017_水墨笔意精修\n90-tmp/T017_水墨笔意精修",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T017_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T018_多层设色贴图",
+      "purpose": "独立探索多层矿物设色纹理、粗笔竹节与石缝草面片，不扩大场景",
+      "source": "由C原生Blend派生，三张image_gen绘画素材打包；岩面对象空间三向融合、竹身新增节距UV、15丛固定交叉透明草片。提示词、脚本与C对照保留。",
+      "paths": "40-review/T018_多层设色贴图\n90-tmp/T018_多层设色贴图",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T018_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T019_参考笔势与真水",
+      "purpose": "以E参考为基准，在当前竹石小景重做笔势、润染、片线灌木和兰草、雾气与真实反射水面",
+      "source": "由D工程独立派生；E只作外部视觉基准，公开教程和Blender文档辅助研究；保留实际渲染对照",
+      "paths": "40-review/T019_参考笔势与真水\n90-tmp/T019_参考笔势与真水",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T019_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T020_勾皴染彩墨移植",
+      "purpose": "在F实际模型上验证CIPR分层勾线飞白、皴擦与设色；不扩大场景",
+      "source": "F模型；sacshadow/3D_ChineseInkPaintingStyleShader @ 2d83191e5c43c182241bae161ad6a2f2bf2854a5；MIT；Three.js GLSL适配",
+      "paths": "40-review/T020_勾皴染彩墨移植\n90-tmp/T020_勾皴染彩墨移植",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T020_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T021_石形与勾线精修",
+      "purpose": "五石折肩自然化与断续笔锋；竹草水参数沿用G",
+      "source": "F模型；sacshadow/3D_ChineseInkPaintingStyleShader @ 2d83191e5c43c182241bae161ad6a2f2bf2854a5；MIT；Three.js GLSL适配",
+      "paths": "40-review/T021_石形与勾线精修\n90-tmp/T021_石形与勾线精修",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T021_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T022_石肩与墨线回调",
+      "purpose": "五石肩部收敛、墨线适度加重；断续、竹草水参数沿用H",
+      "source": "G运行时和F模型派生；sacshadow/3D_ChineseInkPaintingStyleShader @ 2d83191e5c43c182241bae161ad6a2f2bf2854a5；MIT；Three.js GLSL适配",
+      "paths": "40-review/T022_石肩与墨线回调\n90-tmp/T022_石肩与墨线回调",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T022_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T023_起收笔与墨线变化",
+      "purpose": "I几何不变，勾线加入分段笔压、尖收与分叉枯笔尾",
+      "source": "G运行时和F模型派生；sacshadow/3D_ChineseInkPaintingStyleShader @ 2d83191e5c43c182241bae161ad6a2f2bf2854a5；MIT；Three.js GLSL适配",
+      "paths": "40-review/T023_起收笔与墨线变化\n90-tmp/T023_起收笔与墨线变化",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T023_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T024_整体观感",
+      "purpose": "J几何、设色和shader不变；整体展示镜头与留白",
+      "source": "G运行时和F模型派生；sacshadow/3D_ChineseInkPaintingStyleShader @ 2d83191e5c43c182241bae161ad6a2f2bf2854a5；MIT；Three.js GLSL适配",
+      "paths": "40-review/T024_整体观感\n90-tmp/T024_整体观感",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T024_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T025_竹墨与叶尖起收",
+      "purpose": "J几何与岩石不变；竹身浓淡、粗笔竹节和竹叶起收；整体对照",
+      "source": "G运行时和F模型派生；sacshadow/3D_ChineseInkPaintingStyleShader @ 2d83191e5c43c182241bae161ad6a2f2bf2854a5；MIT；Three.js GLSL适配",
+      "paths": "40-review/T025_竹墨与叶尖起收\n90-tmp/T025_竹墨与叶尖起收",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T025_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T026_叶组墨阶与竹节塑形",
+      "purpose": "K构图与岩石不变；七株竹身逐节塑形、分组墨阶与焦笔节点",
+      "source": "G运行时和F模型派生；sacshadow/3D_ChineseInkPaintingStyleShader @ 2d83191e5c43c182241bae161ad6a2f2bf2854a5；MIT；Three.js GLSL适配",
+      "paths": "40-review/T026_叶组墨阶与竹节塑形\n90-tmp/T026_叶组墨阶与竹节塑形",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T026_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T027_青绿竹色与亮节",
+      "purpose": "L几何保持，竹色回归J青绿方向；亮节、手绘纵纹与彩色叶组",
+      "source": "G运行时和F模型派生；sacshadow/3D_ChineseInkPaintingStyleShader @ 2d83191e5c43c182241bae161ad6a2f2bf2854a5；MIT；Three.js GLSL适配",
+      "paths": "40-review/T027_青绿竹色与亮节\n90-tmp/T027_青绿竹色与亮节",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T027_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T028_层叠青绿山石",
+      "purpose": "五石硬面层理、蓝青墨绿淡黄大色块、结构墨线与雾气留白；M竹子已获局部认可",
+      "source": "G运行时和F模型派生；sacshadow/3D_ChineseInkPaintingStyleShader @ 2d83191e5c43c182241bae161ad6a2f2bf2854a5；MIT；Three.js GLSL适配",
+      "paths": "40-review/T028_层叠青绿山石\n90-tmp/T028_层叠青绿山石",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T028_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T029_M山石轻调",
+      "purpose": "全部几何、竹子、雾气、水面恢复M；仅岩石笔刷强度与青色对比轻调",
+      "source": "G运行时和F模型派生；sacshadow/3D_ChineseInkPaintingStyleShader @ 2d83191e5c43c182241bae161ad6a2f2bf2854a5；MIT；Three.js GLSL适配",
+      "paths": "40-review/T029_M山石轻调\n90-tmp/T029_M山石轻调",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T029_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T030_E完整构图",
+      "purpose": "按E母图扩展前中远景竹林、水道、琴台和远山；真实三维几何，M轻调材质",
+      "source": "T029 M轻调精确几何与材质；T030 Blender新增地形与链接实例布局；E母图构图参考",
+      "paths": "40-review/T030_E完整构图\n90-tmp/T030_E完整构图",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T030_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T031_E逐物灰模",
+      "purpose": "以E固定画幅和轮廓逐物重建竹林、琴台、岸线、山石及远山，用灰模和叠图判断构图",
+      "source": "E母图人工轮廓与中心线标注；Blender新建几何，不复用T030或M小景模型",
+      "paths": "40-review/T031_E逐物灰模\n90-tmp/T031_E逐物灰模",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T031_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T032_弯竹与连续陆地",
+      "purpose": "修正弯竹及连续陆地，提供雾气开关和俯看结构检查",
+      "source": "T031派生；平滑竹干曲线与连续地表重新建模",
+      "paths": "40-review/T032_弯竹与连续陆地\n90-tmp/T032_弯竹与连续陆地",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T032_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T033_竹梢外压",
+      "purpose": "按用户绿线修正竹干走势，关闭竹叶核对方向",
+      "source": "T032派生；根部近直、梢部渐向外倾的三次曲线，非竹子几何保留",
+      "paths": "40-review/T033_竹梢外压\n90-tmp/T033_竹梢外压",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T033_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T034_竹叶聚散",
+      "purpose": "控制竹叶聚散、梢端重量与前后体积，保持外压方向连贯",
+      "source": "T033派生；仅调整竹叶与细枝，竹干、竹节及地形保持",
+      "paths": "40-review/T034_竹叶聚散\n90-tmp/T034_竹叶聚散",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T034_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T035_簇生竹林",
+      "purpose": "按用户红框与簇生示意修正竹林生态和景深层次",
+      "source": "T034派生；中远景及右岸簇生重建，新增后层真实三维淡剪影与簇底草灌",
+      "paths": "40-review/T035_簇生竹林\n90-tmp/T035_簇生竹林",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T035_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T036_竹林错落",
+      "purpose": "修正竹簇重复，调整数量、株高、根域、冠形及草灌，让小簇和长片竹带交错",
+      "source": "T035派生；不等量竹簇与不对称分布，保留前景主竹干与地形",
+      "paths": "40-review/T036_竹林错落\n90-tmp/T036_竹林错落",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T036_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T037_整体彩墨",
+      "purpose": "在已通过T036几何上移植M轻调彩墨，处理远近浓淡和真实水反射",
+      "source": "T036锁定几何；T029 M轻调GLSL与MIT笔触；仅新增UV及运行时材质",
+      "paths": "40-review/T037_整体彩墨\n90-tmp/T037_整体彩墨",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T037_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T038_Blender彩墨还原",
+      "purpose": "在T036通过几何上用Blender EEVEE重做青绿彩墨材质、远近水雾、真实水反射与纸底，对照2026-11-14用户参考图",
+      "source": "T037 UV工程（几何同T036）；用户参考图；仅新增材质、世界、渲染期修改器与合成",
+      "paths": "40-review/T038_Blender彩墨还原\n90-tmp/T038_Blender彩墨还原",
+      "retained": "",
+      "status": "待确认",
+      "blocker": "三维方案已放弃并归档，工程在 50-versions/三维水墨方案归档_20261114/原工程_已剥离/T038_*；不得作为正式版本依据。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T041_青绿山水风格探索",
+      "purpose": "独立风格探索（v1+v2）：基于用户参考图验证青绿/浅绛山水多时段表现力（v1），并在 v2 强化毛笔干湿笔触及融合 ref_05 唐风绘本二次元人物造型。仅探索，不作正式风格定性。",
+      "source": "用户提供5张参考图（副本存30-work/explore/T041_青绿山水风格探索/refs/）+ image-generator生成；v1保留在风格探索对比_v1.html，v2由build_preview_v2.py生成。",
+      "paths": "40-review/T041_青绿山水风格探索\n90-tmp/T041_青绿山水风格探索",
+      "retained": "30-work/explore/T041_青绿山水风格探索\n30-work/explore/T041_青绿山水风格探索/风格探索对比_v2.html",
+      "status": "待确认",
+      "blocker": "仅风格探索（已完成v1四图与v2昼雨/黄昏两图；v2月夜与人物多态板因生图503限流暂缺待补），非正式风格定性；若弃用可直接归档/清理该独立批次，零影响主线。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T043_深度图微视差验证",
+      "purpose": "独立技术探索：验证在五层语义拆层 PNG 基础上叠加单目深度图微视差 WebGL Shader 的立体增强效果，与正式工程及 T042 完全物理隔离，可一键删除。",
+      "source": "从 T042 复制 5 层空景 PNG 与源图至本批次独立目录；在 90-tmp/T043_深度图微视差验证 隔离生成深度图，零交叉依赖。",
+      "paths": "90-tmp/T043_深度图微视差验证",
+      "retained": "30-work/explore/T043_深度图微视差验证\n30-work/explore/T043_深度图微视差验证/index.html",
+      "status": "待确认",
+      "blocker": "已完成 5 层独立深度图生成与 WebGL 微视差卷帘对比页（Chrome Headless 实拍验证通过），待用户审阅决定是否采用；若弃用可直接删除两个 T043 目录。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T044_单图视差与拉丝验证",
+      "purpose": "独立技术探索：使用单张未拆层原图（靛青水墨夜景·月夜竹谷）演示「纯单图深度视差（无补绘拉丝极限）」vs「单图自动深度撕边+背景补洞 LDI（类 3d-photo-inpainting 思路）」对比。",
+      "source": "从 T042/source 复制靛青水墨夜景 21:9 原图；单图 Depth Anything V2 推断 + 自动深度切层与背景外扩补底，完全物理隔离。",
+      "paths": "90-tmp/T044_单图视差与拉丝验证",
+      "retained": "30-work/explore/T044_单图视差与拉丝验证\n30-work/explore/T044_单图视差与拉丝验证/index.html",
+      "status": "待确认",
+      "blocker": "已完成单图（靛青水墨夜景·月夜竹谷）深度视差与自动撕边 LDI 对比页（Chrome Headless 实拍通过），待用户对比体验后决定取舍。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T045_单图水树动态与画笔工具",
+      "purpose": "独立技术探索：验证在单张未拆层空景图上叠加 FlowMap 水流瀑布、树叶微风摆动、天气联动与轻度 3D 深度网格起伏，并配套浏览器端交互式水流/树叶涂抹与导出小工具。",
+      "source": "自包含复制《月夜竹谷》与《秋曮瀑亭》单图及深度图；纯 WebGL Shader + 原生 JS 画笔工具，零跨目录引用，可一键删除。",
+      "paths": "90-tmp/T045_单图水树动态与画笔工具",
+      "retained": "30-work/explore/T045_单图水树动态与画笔工具\n30-work/explore/T045_单图水树动态与画笔工具/index.html",
+      "status": "待确认",
+      "blocker": "已完成单图全动态环境 Shader（含域扭曲山岚云雾与清昼→金昏→月夜深度重打光）验证；后续独立工具重构移交 T046 新会话。",
+      "unique": true,
+      "running": false
+    },
+    {
+      "id": "T046_山水动态场景编辑器",
+      "purpose": "独立跨平台网页工具探索（物理隔离）：任意 2D 图片导入 + 纯浏览器离线 Depth Anything V2 Small 生成 3D 深度图（兼支持手动导入外部深度图）+ 6 层独立笔刷与分图层擦除 + 参考浅色现代工作台 UI。",
+      "source": "交接文档 DESIGN_BRIEF.md 与用户上传参考图 docs/ref_ui.jpg；实现时独立封装 T045 已验证 Shader 基线，零跨目录引用。",
+      "paths": "90-tmp/T046_山水动态场景编辑器",
+      "retained": "30-work/explore/T046_山水动态场景编辑器\n30-work/explore/T046_山水动态场景编辑器/index.html\n30-work/explore/T046_山水动态场景编辑器/DESIGN_BRIEF.md\n30-work/explore/T046_山水动态场景编辑器/docs/ref_ui.jpg",
+      "status": "待确认",
+      "blocker": "已完成交互重构、IndexedDB 持久化及统一物理风向/非均匀有机雨丝优化（Chrome Headless 实拍与位移自测全通过，预览：http://127.0.0.1:8040/30-work/explore/T046_山水动态场景编辑器/index.html）；探索批次，不登记正式版本/审核/交付。",
+      "unique": true,
+      "running": false
+    }
+  ],
+  "seals": [],
+  "history": [
+    {
+      "id": "H820b97f4578ec5b2",
+      "createdAt": "2026-10-29T04:45:00.672674+00:00",
+      "action": "保存",
+      "fromRevision": 0,
+      "toRevision": 1
+    },
+    {
+      "id": "H1f35b6f757970cf8",
+      "createdAt": "2026-10-29T04:45:00.750229+00:00",
+      "action": "保存",
+      "fromRevision": 1,
+      "toRevision": 2
+    },
+    {
+      "id": "H1ea945e04ecb15bb",
+      "createdAt": "2026-10-29T04:45:12.896720+00:00",
+      "action": "保存",
+      "fromRevision": 2,
+      "toRevision": 3
+    },
+    {
+      "id": "H0dc98eaf7c10d938",
+      "createdAt": "2026-10-29T08:18:01.558241+00:00",
+      "action": "保存",
+      "fromRevision": 3,
+      "toRevision": 4
+    },
+    {
+      "id": "H6bc285ff34e2b894",
+      "createdAt": "2026-10-29T08:27:35.394777+00:00",
+      "action": "保存",
+      "fromRevision": 4,
+      "toRevision": 5
+    },
+    {
+      "id": "H52f3a69a00b9ba9e",
+      "createdAt": "2026-10-29T08:27:49.112872+00:00",
+      "action": "保存",
+      "fromRevision": 5,
+      "toRevision": 6
+    },
+    {
+      "id": "H741277eec44653ba",
+      "createdAt": "2026-10-29T08:27:49.234146+00:00",
+      "action": "保存",
+      "fromRevision": 6,
+      "toRevision": 7
+    },
+    {
+      "id": "H89e1b3c11a7b67db",
+      "createdAt": "2026-10-30T04:10:34.320074+00:00",
+      "action": "保存",
+      "fromRevision": 7,
+      "toRevision": 8
+    },
+    {
+      "id": "H686a38413c0fae46",
+      "createdAt": "2026-10-30T05:26:43.026693+00:00",
+      "action": "保存",
+      "fromRevision": 8,
+      "toRevision": 9
+    },
+    {
+      "id": "H801db99e3514dc08",
+      "createdAt": "2026-10-30T05:26:43.121792+00:00",
+      "action": "保存",
+      "fromRevision": 9,
+      "toRevision": 10
+    },
+    {
+      "id": "H226da4a38700839a",
+      "createdAt": "2026-10-30T05:26:43.201889+00:00",
+      "action": "保存",
+      "fromRevision": 10,
+      "toRevision": 11
+    },
+    {
+      "id": "Hc4fd3b199108f30d",
+      "createdAt": "2026-11-09T17:40:47.501006+00:00",
+      "action": "保存",
+      "fromRevision": 11,
+      "toRevision": 12
+    },
+    {
+      "id": "H61f3b67abd38ebc2",
+      "createdAt": "2026-11-09T17:41:03.854174+00:00",
+      "action": "保存",
+      "fromRevision": 12,
+      "toRevision": 13
+    },
+    {
+      "id": "H4c92f1c7fd717ed6",
+      "createdAt": "2026-11-09T17:41:08.640835+00:00",
+      "action": "保存",
+      "fromRevision": 13,
+      "toRevision": 14
+    },
+    {
+      "id": "H89ff1665cc46c632",
+      "createdAt": "2026-11-09T17:44:49.808552+00:00",
+      "action": "保存",
+      "fromRevision": 14,
+      "toRevision": 15
+    },
+    {
+      "id": "H586e487ddf825448",
+      "createdAt": "2026-11-09T17:44:53.314225+00:00",
+      "action": "保存",
+      "fromRevision": 15,
+      "toRevision": 16
+    },
+    {
+      "id": "H065012c0016ce351",
+      "createdAt": "2026-11-10T12:06:50.404435+00:00",
+      "action": "保存",
+      "fromRevision": 16,
+      "toRevision": 17
+    },
+    {
+      "id": "H156eb993b9f9cc10",
+      "createdAt": "2026-11-10T12:06:53.540297+00:00",
+      "action": "保存",
+      "fromRevision": 17,
+      "toRevision": 18
+    },
+    {
+      "id": "Hfdce0d83797a6b06",
+      "createdAt": "2026-11-10T12:07:24.688747+00:00",
+      "action": "保存",
+      "fromRevision": 18,
+      "toRevision": 19
+    },
+    {
+      "id": "H20bf37fb3b986def",
+      "createdAt": "2026-11-10T12:25:55.202067+00:00",
+      "action": "保存",
+      "fromRevision": 19,
+      "toRevision": 20
+    },
+    {
+      "id": "H2652a9b341abe631",
+      "createdAt": "2026-11-10T12:34:02.852194+00:00",
+      "action": "保存",
+      "fromRevision": 20,
+      "toRevision": 21
+    },
+    {
+      "id": "H7ef13a51d83f9ec8",
+      "createdAt": "2026-11-10T12:34:06.968924+00:00",
+      "action": "保存",
+      "fromRevision": 21,
+      "toRevision": 22
+    },
+    {
+      "id": "H28e1a98efbc01387",
+      "createdAt": "2026-11-10T12:34:34.337226+00:00",
+      "action": "保存",
+      "fromRevision": 22,
+      "toRevision": 23
+    },
+    {
+      "id": "H3d025092cdad7eea",
+      "createdAt": "2026-11-10T16:48:26.429089+00:00",
+      "action": "保存",
+      "fromRevision": 23,
+      "toRevision": 24
+    },
+    {
+      "id": "H4b5123ead1139c93",
+      "createdAt": "2026-11-10T16:58:24.250348+00:00",
+      "action": "保存",
+      "fromRevision": 24,
+      "toRevision": 25
+    },
+    {
+      "id": "H80cc311140714224",
+      "createdAt": "2026-11-10T16:58:28.701406+00:00",
+      "action": "保存",
+      "fromRevision": 25,
+      "toRevision": 26
+    },
+    {
+      "id": "Hfd391b4388bcdffc",
+      "createdAt": "2026-11-10T16:58:33.777897+00:00",
+      "action": "保存",
+      "fromRevision": 26,
+      "toRevision": 27
+    },
+    {
+      "id": "Ha76133a0553f6dbd",
+      "createdAt": "2026-11-10T17:02:10.667122+00:00",
+      "action": "保存",
+      "fromRevision": 27,
+      "toRevision": 28
+    },
+    {
+      "id": "H5bd8b58863c88dff",
+      "createdAt": "2026-11-10T17:02:13.770835+00:00",
+      "action": "保存",
+      "fromRevision": 28,
+      "toRevision": 29
+    },
+    {
+      "id": "H0d84983cea0b4688",
+      "createdAt": "2026-11-10T17:13:48.548154+00:00",
+      "action": "保存",
+      "fromRevision": 29,
+      "toRevision": 30
+    },
+    {
+      "id": "Ha6580e5dd0fea171",
+      "createdAt": "2026-11-10T17:13:52.004421+00:00",
+      "action": "保存",
+      "fromRevision": 30,
+      "toRevision": 31
+    },
+    {
+      "id": "Ha05fd0b1de21a29e",
+      "createdAt": "2026-11-10T17:13:55.092371+00:00",
+      "action": "保存",
+      "fromRevision": 31,
+      "toRevision": 32
+    },
+    {
+      "id": "H4ba39cf66389972f",
+      "createdAt": "2026-11-10T17:31:26.354891+00:00",
+      "action": "保存",
+      "fromRevision": 32,
+      "toRevision": 33
+    },
+    {
+      "id": "Ha480c28603cbf2c3",
+      "createdAt": "2026-11-10T17:31:29.600195+00:00",
+      "action": "保存",
+      "fromRevision": 33,
+      "toRevision": 34
+    },
+    {
+      "id": "H299fba18223ef811",
+      "createdAt": "2026-11-10T17:47:27.637440+00:00",
+      "action": "保存",
+      "fromRevision": 34,
+      "toRevision": 35
+    },
+    {
+      "id": "Haccdf69a124496ae",
+      "createdAt": "2026-11-10T17:47:31.155423+00:00",
+      "action": "保存",
+      "fromRevision": 35,
+      "toRevision": 36
+    },
+    {
+      "id": "Hebca651ba688127a",
+      "createdAt": "2026-11-10T17:47:34.846688+00:00",
+      "action": "保存",
+      "fromRevision": 36,
+      "toRevision": 37
+    },
+    {
+      "id": "H3b098d7536f62d72",
+      "createdAt": "2026-11-11T17:14:45.391664+00:00",
+      "action": "保存",
+      "fromRevision": 37,
+      "toRevision": 38
+    },
+    {
+      "id": "Hc6beb43bdfb027e9",
+      "createdAt": "2026-11-11T17:16:57.307589+00:00",
+      "action": "保存",
+      "fromRevision": 38,
+      "toRevision": 39
+    },
+    {
+      "id": "H34a6482c4822d33d",
+      "createdAt": "2026-11-11T17:17:02.030173+00:00",
+      "action": "保存",
+      "fromRevision": 39,
+      "toRevision": 40
+    },
+    {
+      "id": "Hc3ca051381fd729c",
+      "createdAt": "2026-11-11T17:17:04.839966+00:00",
+      "action": "保存",
+      "fromRevision": 40,
+      "toRevision": 41
+    },
+    {
+      "id": "Hdee846feb19009cd",
+      "createdAt": "2026-11-11T17:20:07.018431+00:00",
+      "action": "保存",
+      "fromRevision": 41,
+      "toRevision": 42
+    },
+    {
+      "id": "H8f5f809eee5de380",
+      "createdAt": "2026-11-11T17:20:44.470373+00:00",
+      "action": "保存",
+      "fromRevision": 42,
+      "toRevision": 43
+    },
+    {
+      "id": "Hd577e4085330b836",
+      "createdAt": "2026-11-11T17:28:59.551601+00:00",
+      "action": "保存",
+      "fromRevision": 43,
+      "toRevision": 44
+    },
+    {
+      "id": "H36c3cf17c150914e",
+      "createdAt": "2026-11-11T17:29:02.719326+00:00",
+      "action": "保存",
+      "fromRevision": 44,
+      "toRevision": 45
+    },
+    {
+      "id": "Hffe3f78f16f086c3",
+      "createdAt": "2026-11-11T17:29:27.834444+00:00",
+      "action": "保存",
+      "fromRevision": 45,
+      "toRevision": 46
+    },
+    {
+      "id": "Hdc759661ca65f237",
+      "createdAt": "2026-11-11T17:35:23.174099+00:00",
+      "action": "保存",
+      "fromRevision": 46,
+      "toRevision": 47
+    },
+    {
+      "id": "Hc85f2a25bb4cc42e",
+      "createdAt": "2026-11-11T17:36:44.451188+00:00",
+      "action": "保存",
+      "fromRevision": 47,
+      "toRevision": 48
+    },
+    {
+      "id": "H3e936f5c434f7fb8",
+      "createdAt": "2026-11-11T17:45:32.561315+00:00",
+      "action": "保存",
+      "fromRevision": 48,
+      "toRevision": 49
+    },
+    {
+      "id": "H6390c5a408413dcc",
+      "createdAt": "2026-11-11T17:45:32.756591+00:00",
+      "action": "保存",
+      "fromRevision": 49,
+      "toRevision": 50
+    },
+    {
+      "id": "H98d5060993272f3a",
+      "createdAt": "2026-11-11T17:46:02.300457+00:00",
+      "action": "保存",
+      "fromRevision": 50,
+      "toRevision": 51
+    },
+    {
+      "id": "H2ec1facd24bbc68d",
+      "createdAt": "2026-11-11T18:06:41.863574+00:00",
+      "action": "保存",
+      "fromRevision": 51,
+      "toRevision": 52
+    },
+    {
+      "id": "Hbda535da4904de47",
+      "createdAt": "2026-11-11T18:12:54.039768+00:00",
+      "action": "保存",
+      "fromRevision": 52,
+      "toRevision": 53
+    },
+    {
+      "id": "Hed6290b01ff3dfd0",
+      "createdAt": "2026-11-11T18:29:35.295197+00:00",
+      "action": "保存",
+      "fromRevision": 53,
+      "toRevision": 54
+    },
+    {
+      "id": "H737cfbd44642452d",
+      "createdAt": "2026-11-11T18:30:52.543589+00:00",
+      "action": "保存",
+      "fromRevision": 54,
+      "toRevision": 55
+    },
+    {
+      "id": "Hdffea518a0c1d8fe",
+      "createdAt": "2026-11-11T18:37:07.992049+00:00",
+      "action": "保存",
+      "fromRevision": 55,
+      "toRevision": 56
+    },
+    {
+      "id": "H315d683511cf304c",
+      "createdAt": "2026-11-11T18:45:37.263106+00:00",
+      "action": "保存",
+      "fromRevision": 56,
+      "toRevision": 57
+    },
+    {
+      "id": "Hb363476127fc31dd",
+      "createdAt": "2026-11-11T18:57:24.890069+00:00",
+      "action": "保存",
+      "fromRevision": 57,
+      "toRevision": 58
+    },
+    {
+      "id": "H1084480e2cc19356",
+      "createdAt": "2026-11-11T19:34:58.654788+00:00",
+      "action": "保存",
+      "fromRevision": 58,
+      "toRevision": 59
+    },
+    {
+      "id": "Hcddc5c23a5bb55a6",
+      "createdAt": "2026-11-11T19:43:53.861212+00:00",
+      "action": "保存",
+      "fromRevision": 59,
+      "toRevision": 60
+    },
+    {
+      "id": "Hd8a2e40bbbfe18ce",
+      "createdAt": "2026-11-11T20:03:36.661757+00:00",
+      "action": "保存",
+      "fromRevision": 60,
+      "toRevision": 61
+    },
+    {
+      "id": "H99422fa4f0595345",
+      "createdAt": "2026-11-11T20:06:47.576149+00:00",
+      "action": "保存",
+      "fromRevision": 61,
+      "toRevision": 62
+    },
+    {
+      "id": "Hcb500f24048f7f5b",
+      "createdAt": "2026-11-12T02:32:44.560078+00:00",
+      "action": "保存",
+      "fromRevision": 62,
+      "toRevision": 63
+    },
+    {
+      "id": "Hd440b137261331d9",
+      "createdAt": "2026-11-12T02:54:20.712008+00:00",
+      "action": "保存",
+      "fromRevision": 63,
+      "toRevision": 64
+    },
+    {
+      "id": "H6f628f332662a666",
+      "createdAt": "2026-11-12T02:57:51.614933+00:00",
+      "action": "保存",
+      "fromRevision": 64,
+      "toRevision": 65
+    },
+    {
+      "id": "Hdb8193740409ecac",
+      "createdAt": "2026-11-12T03:20:51.631046+00:00",
+      "action": "保存",
+      "fromRevision": 65,
+      "toRevision": 66
+    },
+    {
+      "id": "H33e0e4d14190631b",
+      "createdAt": "2026-11-12T03:48:25.398547+00:00",
+      "action": "保存",
+      "fromRevision": 66,
+      "toRevision": 67
+    },
+    {
+      "id": "H740329fb945ae815",
+      "createdAt": "2026-11-12T04:08:21.588093+00:00",
+      "action": "保存",
+      "fromRevision": 67,
+      "toRevision": 68
+    },
+    {
+      "id": "H51a7f54e22b38b03",
+      "createdAt": "2026-11-12T04:15:07.787255+00:00",
+      "action": "保存",
+      "fromRevision": 68,
+      "toRevision": 69
+    },
+    {
+      "id": "H24482d843a11eb3e",
+      "createdAt": "2026-11-12T09:05:45.450305+00:00",
+      "action": "保存",
+      "fromRevision": 69,
+      "toRevision": 70
+    },
+    {
+      "id": "H3411994b1d447853",
+      "createdAt": "2026-11-12T09:31:44.677866+00:00",
+      "action": "保存",
+      "fromRevision": 70,
+      "toRevision": 71
+    },
+    {
+      "id": "H75d20f3dd899a030",
+      "createdAt": "2026-11-12T13:08:05.835501+00:00",
+      "action": "保存",
+      "fromRevision": 71,
+      "toRevision": 72
+    },
+    {
+      "id": "Hb8171377922a0133",
+      "createdAt": "2026-11-12T13:17:25.007539+00:00",
+      "action": "保存",
+      "fromRevision": 72,
+      "toRevision": 73
+    },
+    {
+      "id": "Hc79f65bc3bc8e5a1",
+      "createdAt": "2026-11-12T13:21:14.131818+00:00",
+      "action": "保存",
+      "fromRevision": 73,
+      "toRevision": 74
+    },
+    {
+      "id": "Ha9f81712915d9fb6",
+      "createdAt": "2026-11-12T13:22:38.317586+00:00",
+      "action": "保存",
+      "fromRevision": 74,
+      "toRevision": 75
+    },
+    {
+      "id": "H044a20eae0076962",
+      "createdAt": "2026-11-12T13:25:10.541163+00:00",
+      "action": "保存",
+      "fromRevision": 75,
+      "toRevision": 76
+    },
+    {
+      "id": "H1ec241c7ba3f565d",
+      "createdAt": "2026-11-12T13:26:55.646295+00:00",
+      "action": "保存",
+      "fromRevision": 76,
+      "toRevision": 77
+    },
+    {
+      "id": "H708593d105e71c30",
+      "createdAt": "2026-11-12T13:29:43.442021+00:00",
+      "action": "保存",
+      "fromRevision": 77,
+      "toRevision": 78
+    },
+    {
+      "id": "H72fee9116b179693",
+      "createdAt": "2026-11-12T13:31:46.202742+00:00",
+      "action": "保存",
+      "fromRevision": 78,
+      "toRevision": 79
+    },
+    {
+      "id": "H3dfb53c1ae346bde",
+      "createdAt": "2026-11-12T13:38:37.577997+00:00",
+      "action": "保存",
+      "fromRevision": 79,
+      "toRevision": 80
+    },
+    {
+      "id": "H3893637443518c74",
+      "createdAt": "2026-11-12T13:39:42.580439+00:00",
+      "action": "保存",
+      "fromRevision": 80,
+      "toRevision": 81
+    },
+    {
+      "id": "Hc5abfe91df87bea1",
+      "createdAt": "2026-11-12T13:43:21.885543+00:00",
+      "action": "保存",
+      "fromRevision": 81,
+      "toRevision": 82
+    },
+    {
+      "id": "H33e1db579c4bab80",
+      "createdAt": "2026-11-12T13:45:19.880452+00:00",
+      "action": "保存",
+      "fromRevision": 82,
+      "toRevision": 83
+    },
+    {
+      "id": "H5a307e989d4779d8",
+      "createdAt": "2026-11-12T13:51:10.935178+00:00",
+      "action": "保存",
+      "fromRevision": 83,
+      "toRevision": 84
+    },
+    {
+      "id": "H080a06708354cbe4",
+      "createdAt": "2026-11-12T13:53:57.305917+00:00",
+      "action": "保存",
+      "fromRevision": 84,
+      "toRevision": 85
+    },
+    {
+      "id": "Hbab11d6659bdab94",
+      "createdAt": "2026-11-12T13:54:43.314713+00:00",
+      "action": "保存",
+      "fromRevision": 85,
+      "toRevision": 86
+    },
+    {
+      "id": "Hc83b0361666c9436",
+      "createdAt": "2026-11-12T13:59:04.125593+00:00",
+      "action": "保存",
+      "fromRevision": 86,
+      "toRevision": 87
+    },
+    {
+      "id": "Hd043d56aeb508289",
+      "createdAt": "2026-11-12T14:02:05.939202+00:00",
+      "action": "保存",
+      "fromRevision": 87,
+      "toRevision": 88
+    },
+    {
+      "id": "H8f9225013dc584b9",
+      "createdAt": "2026-11-12T17:51:13.994102+00:00",
+      "action": "保存",
+      "fromRevision": 88,
+      "toRevision": 89
+    },
+    {
+      "id": "H75ac0bcd9ad9fe7a",
+      "createdAt": "2026-11-12T17:56:40.932955+00:00",
+      "action": "保存",
+      "fromRevision": 89,
+      "toRevision": 90
+    },
+    {
+      "id": "He39fabf98305b973",
+      "createdAt": "2026-11-12T18:02:58.950905+00:00",
+      "action": "保存",
+      "fromRevision": 90,
+      "toRevision": 91
+    },
+    {
+      "id": "Hbc628014bcf85f2e",
+      "createdAt": "2026-11-12T18:05:54.272154+00:00",
+      "action": "保存",
+      "fromRevision": 91,
+      "toRevision": 92
+    },
+    {
+      "id": "H7c201689a50ae1e4",
+      "createdAt": "2026-11-12T18:13:58.956247+00:00",
+      "action": "保存",
+      "fromRevision": 92,
+      "toRevision": 93
+    },
+    {
+      "id": "Hf5c3f1ed0249d64a",
+      "createdAt": "2026-11-12T18:16:40.777559+00:00",
+      "action": "保存",
+      "fromRevision": 93,
+      "toRevision": 94
+    },
+    {
+      "id": "H00df1b209b84160f",
+      "createdAt": "2026-11-12T18:27:44.973617+00:00",
+      "action": "保存",
+      "fromRevision": 94,
+      "toRevision": 95
+    },
+    {
+      "id": "H6256e5db7ba8b5a0",
+      "createdAt": "2026-11-12T18:31:46.014993+00:00",
+      "action": "保存",
+      "fromRevision": 95,
+      "toRevision": 96
+    },
+    {
+      "id": "H87b83d38dc696d12",
+      "createdAt": "2026-11-12T19:03:45.014281+00:00",
+      "action": "保存",
+      "fromRevision": 96,
+      "toRevision": 97
+    },
+    {
+      "id": "H7bc75ba3420556c6",
+      "createdAt": "2026-11-12T19:12:14.429434+00:00",
+      "action": "保存",
+      "fromRevision": 97,
+      "toRevision": 98
+    },
+    {
+      "id": "H40572ad1a10491b3",
+      "createdAt": "2026-11-12T19:20:31.098724+00:00",
+      "action": "保存",
+      "fromRevision": 98,
+      "toRevision": 99
+    },
+    {
+      "id": "H319398ee8f9b860b",
+      "createdAt": "2026-11-13T02:55:21.753617+00:00",
+      "action": "保存",
+      "fromRevision": 99,
+      "toRevision": 100
+    },
+    {
+      "id": "H52aa2057d8cb6f0f",
+      "createdAt": "2026-11-13T06:21:25.987108+00:00",
+      "action": "保存",
+      "fromRevision": 100,
+      "toRevision": 101
+    },
+    {
+      "id": "He42314e21606fe0e",
+      "createdAt": "2026-11-13T06:28:33.163993+00:00",
+      "action": "保存",
+      "fromRevision": 101,
+      "toRevision": 102
+    },
+    {
+      "id": "Ha35228062fc40c01",
+      "createdAt": "2026-11-13T06:42:53.019223+00:00",
+      "action": "保存",
+      "fromRevision": 102,
+      "toRevision": 103
+    },
+    {
+      "id": "H1e475b02c7c75580",
+      "createdAt": "2026-11-13T16:28:55.863185+00:00",
+      "action": "保存",
+      "fromRevision": 103,
+      "toRevision": 104
+    },
+    {
+      "id": "H359c70c36556aea7",
+      "createdAt": "2026-11-13T16:41:50.804451+00:00",
+      "action": "保存",
+      "fromRevision": 104,
+      "toRevision": 105
+    },
+    {
+      "id": "H88f11511b750d249",
+      "createdAt": "2026-11-13T16:51:12.843390+00:00",
+      "action": "保存",
+      "fromRevision": 105,
+      "toRevision": 106
+    },
+    {
+      "id": "H35a66bfc5d1f6fd0",
+      "createdAt": "2026-11-13T16:57:24.484517+00:00",
+      "action": "保存",
+      "fromRevision": 106,
+      "toRevision": 107
+    },
+    {
+      "id": "H7a2bb5d49afb9290",
+      "createdAt": "2026-11-13T18:08:49.972114+00:00",
+      "action": "保存",
+      "fromRevision": 107,
+      "toRevision": 108
+    },
+    {
+      "id": "H3ec8860f82701069",
+      "createdAt": "2026-11-13T18:08:50.171140+00:00",
+      "action": "保存",
+      "fromRevision": 108,
+      "toRevision": 109
+    },
+    {
+      "id": "H11da1c8be90fd2da",
+      "createdAt": "2026-11-13T18:09:08.516401+00:00",
+      "action": "保存",
+      "fromRevision": 109,
+      "toRevision": 110
+    },
+    {
+      "id": "Hf155d598c42b8ce2",
+      "createdAt": "2026-11-13T18:21:56.142405+00:00",
+      "action": "保存",
+      "fromRevision": 110,
+      "toRevision": 111
+    },
+    {
+      "id": "H8240fedfa3508c69",
+      "createdAt": "2026-11-13T18:21:56.315950+00:00",
+      "action": "保存",
+      "fromRevision": 111,
+      "toRevision": 112
+    },
+    {
+      "id": "H25f2bb1fa5d11795",
+      "createdAt": "2026-11-13T18:29:45.172963+00:00",
+      "action": "保存",
+      "fromRevision": 112,
+      "toRevision": 113
+    },
+    {
+      "id": "H2b05b630c121b2d2",
+      "createdAt": "2026-11-13T18:29:45.348329+00:00",
+      "action": "保存",
+      "fromRevision": 113,
+      "toRevision": 114
+    },
+    {
+      "id": "H61ff6ed7cc25abdb",
+      "createdAt": "2026-11-13T18:47:51.258778+00:00",
+      "action": "保存",
+      "fromRevision": 114,
+      "toRevision": 115
+    },
+    {
+      "id": "H5b8bf84b23f69f12",
+      "createdAt": "2026-11-13T18:47:51.438223+00:00",
+      "action": "保存",
+      "fromRevision": 115,
+      "toRevision": 116
+    },
+    {
+      "id": "H10e5079ce29eee8e",
+      "createdAt": "2026-11-20T16:37:02.670431+00:00",
+      "action": "保存",
+      "fromRevision": 116,
+      "toRevision": 117
+    },
+    {
+      "id": "Hd6605cbdb6e4580d",
+      "createdAt": "2026-11-20T16:44:48.169250+00:00",
+      "action": "保存",
+      "fromRevision": 117,
+      "toRevision": 118
+    },
+    {
+      "id": "H9a1353a321babc86",
+      "createdAt": "2026-11-20T16:44:48.332462+00:00",
+      "action": "保存",
+      "fromRevision": 118,
+      "toRevision": 119
+    },
+    {
+      "id": "H846a06402ae36550",
+      "createdAt": "2026-11-20T16:44:48.488501+00:00",
+      "action": "保存",
+      "fromRevision": 119,
+      "toRevision": 120
+    },
+    {
+      "id": "H000cdfa945dd84a8",
+      "createdAt": "2026-11-20T16:44:48.643478+00:00",
+      "action": "保存",
+      "fromRevision": 120,
+      "toRevision": 121
+    },
+    {
+      "id": "Hd55d29ecc3cfd7b2",
+      "createdAt": "2026-11-20T16:44:48.796882+00:00",
+      "action": "保存",
+      "fromRevision": 121,
+      "toRevision": 122
+    },
+    {
+      "id": "H90982c6f4ac4dd6f",
+      "createdAt": "2026-11-23T03:36:34.320446+00:00",
+      "action": "保存",
+      "fromRevision": 122,
+      "toRevision": 123
+    },
+    {
+      "id": "Hfc54c40ca41a3e66",
+      "createdAt": "2026-11-23T18:31:08.608300+00:00",
+      "action": "保存",
+      "fromRevision": 123,
+      "toRevision": 124
+    },
+    {
+      "id": "H0530d1641fd4f836",
+      "createdAt": "2026-11-26T19:12:05.184212+00:00",
+      "action": "保存",
+      "fromRevision": 124,
+      "toRevision": 125
+    },
+    {
+      "id": "H6ef57ca0298e19ad",
+      "createdAt": "2026-11-26T19:17:00.591578+00:00",
+      "action": "保存",
+      "fromRevision": 125,
+      "toRevision": 126
+    },
+    {
+      "id": "Hd3758ad08dced1de",
+      "createdAt": "2026-11-26T19:34:01.751833+00:00",
+      "action": "保存",
+      "fromRevision": 126,
+      "toRevision": 127
+    },
+    {
+      "id": "Hce7a4871c4d46156",
+      "createdAt": "2026-11-26T19:36:16.410750+00:00",
+      "action": "保存",
+      "fromRevision": 127,
+      "toRevision": 128
+    },
+    {
+      "id": "H451507368cb81d99",
+      "createdAt": "2026-11-27T17:07:17.958434+00:00",
+      "action": "保存",
+      "fromRevision": 128,
+      "toRevision": 129
+    },
+    {
+      "id": "H5d0b060c39afd487",
+      "createdAt": "2026-11-27T17:10:57.992281+00:00",
+      "action": "保存",
+      "fromRevision": 129,
+      "toRevision": 130
+    },
+    {
+      "id": "H208739c120b23609",
+      "createdAt": "2026-12-01T16:35:05.540542+00:00",
+      "action": "CLI：更新 T045 雾气/灯光/微雨屏幕水滴动态实验状态",
+      "fromRevision": 130,
+      "toRevision": 131
+    },
+    {
+      "id": "Hac088ed23635525e",
+      "createdAt": "2026-12-02T16:47:41.384940+00:00",
+      "action": "register T046 handoff brief and update T045 note",
+      "fromRevision": 131,
+      "toRevision": 132
+    },
+    {
+      "id": "H2a914e78161ebd32",
+      "createdAt": "2026-12-02T17:12:27.940085+00:00",
+      "action": "CLI：更新 T046 探索任务实现与验证状态",
+      "fromRevision": 132,
+      "toRevision": 133
+    },
+    {
+      "id": "Hfbbde5db8b541487",
+      "createdAt": "2026-12-03T05:40:09.430096+00:00",
+      "action": "CLI：更新 T046 交互重构 v2 与持久化验证状态",
+      "fromRevision": 133,
+      "toRevision": 134
+    },
+    {
+      "id": "Hd8b05799d30ff962",
+      "createdAt": "2026-12-03T07:46:53.972642+00:00",
+      "action": "CLI：更新 T046 统一风向与非均匀有机雨丝优化状态",
+      "fromRevision": 134,
+      "toRevision": 135
+    },
+    {
+      "id": "H33f741f768489386",
+      "createdAt": "2026-12-05T04:29:54.849094+00:00",
+      "action": "CLI：新增任务 正式界面工程 v0.1：搬移 V008 骨架并接回正本引擎",
+      "fromRevision": 135,
+      "toRevision": 136
+    },
+    {
+      "id": "Ha9b0cbb48e41ec30",
+      "createdAt": "2026-12-05T04:45:44.531314+00:00",
+      "action": "CLI：登记版本",
+      "fromRevision": 136,
+      "toRevision": 137
+    },
+    {
+      "id": "H9f204083e4f36ade",
+      "createdAt": "2026-12-05T04:56:41.235585+00:00",
+      "action": "CLI：提交审核 V016",
+      "fromRevision": 137,
+      "toRevision": 138
+    },
+    {
+      "id": "H700025996d2999b9",
+      "createdAt": "2026-12-05T19:36:32.723123+00:00",
+      "action": "CLI：新增任务 补完整动作与横屏交互：八日对局、全动作接通、8 种选择器",
+      "fromRevision": 138,
+      "toRevision": 139
+    },
+    {
+      "id": "H9cbc607c3185b3fa",
+      "createdAt": "2026-12-05T19:37:40.774170+00:00",
+      "action": "CLI：登记版本",
+      "fromRevision": 139,
+      "toRevision": 140
+    },
+    {
+      "id": "H7b58410537e39fa3",
+      "createdAt": "2026-12-05T19:38:36.129654+00:00",
+      "action": "CLI：提交审核 V017",
+      "fromRevision": 140,
+      "toRevision": 141
+    },
+    {
+      "id": "Heb1c9ce9c232daf9",
+      "createdAt": "2026-12-06T05:27:36.533721+00:00",
+      "action": "CLI：新增任务 补完整文本与提示层：十二首诗原文、邀约与踪迹场景句、不可用原因整句提示",
+      "fromRevision": 141,
+      "toRevision": 142
+    },
+    {
+      "id": "He715174185eb890f",
+      "createdAt": "2026-12-06T05:28:36.842180+00:00",
+      "action": "CLI：登记版本",
+      "fromRevision": 142,
+      "toRevision": 143
+    },
+    {
+      "id": "H69919d7f69aa41ff",
+      "createdAt": "2026-12-06T05:28:41.177735+00:00",
+      "action": "CLI：提交审核 V018",
+      "fromRevision": 143,
+      "toRevision": 144
+    },
+    {
+      "id": "H2fdfe4f83744de83",
+      "createdAt": "2026-12-08T17:33:07.018038+00:00",
+      "action": "CLI：新增任务 交互界面重做：v0.5 定稿卡牌游戏范式重构与本地存档接入",
+      "fromRevision": 144,
+      "toRevision": 145
+    },
+    {
+      "id": "H11daa253114b39fd",
+      "createdAt": "2026-12-08T17:33:44.578372+00:00",
+      "action": "CLI：登记版本",
+      "fromRevision": 145,
+      "toRevision": 146
+    },
+    {
+      "id": "He16b9ff0a13698aa",
+      "createdAt": "2026-12-08T17:34:14.612494+00:00",
+      "action": "CLI：提交审核 V019",
+      "fromRevision": 146,
+      "toRevision": 147
+    },
+    {
+      "id": "H3a2576453a9c5630",
+      "createdAt": "2026-12-08T18:22:15.363656+00:00",
+      "action": "CLI：审核 V008 退回",
+      "fromRevision": 147,
+      "toRevision": 148
+    },
+    {
+      "id": "He47cfc2b1d0e2681",
+      "createdAt": "2026-12-08T18:22:21.447309+00:00",
+      "action": "CLI：审核 V016 退回",
+      "fromRevision": 148,
+      "toRevision": 149
+    },
+    {
+      "id": "H11e92ab836961b0f",
+      "createdAt": "2026-12-08T18:22:27.474893+00:00",
+      "action": "CLI：审核 V018 退回",
+      "fromRevision": 149,
+      "toRevision": 150
+    },
+    {
+      "id": "H08c921c74f885c25",
+      "createdAt": "2026-12-08T18:22:41.648338+00:00",
+      "action": "CLI：审核 V015 退回",
+      "fromRevision": 150,
+      "toRevision": 151
+    },
+    {
+      "id": "H9a4e48cdeb672aac",
+      "createdAt": "2026-12-08T18:22:47.515002+00:00",
+      "action": "CLI：审核 V017 退回",
+      "fromRevision": 151,
+      "toRevision": 152
+    },
+    {
+      "id": "H0ee9e9aa88873207",
+      "createdAt": "2026-12-08T18:22:53.291733+00:00",
+      "action": "CLI：审核 V019 通过",
+      "fromRevision": 152,
+      "toRevision": 153
+    },
+    {
+      "id": "Hb490d2175722a1a3",
+      "createdAt": "2026-12-08T18:23:14.492137+00:00",
+      "action": "CLI：收口第1-4步前置任务（T039/T048/T049/T050）",
+      "fromRevision": 153,
+      "toRevision": 154
+    },
+    {
+      "id": "Hcc740c89fb4f8b9b",
+      "createdAt": "2026-12-08T18:36:33.536664+00:00",
+      "action": "CLI：新增任务 接 T046 一景：正式工程接入动态山水渲染管线、多画幅与四天气联动",
+      "fromRevision": 154,
+      "toRevision": 155
+    },
+    {
+      "id": "H88c0f224f9aa2a92",
+      "createdAt": "2026-12-08T18:47:08.830006+00:00",
+      "action": "CLI：登记版本",
+      "fromRevision": 155,
+      "toRevision": 156
+    },
+    {
+      "id": "H1e7bb94d6ef67209",
+      "createdAt": "2026-12-08T18:47:16.905425+00:00",
+      "action": "CLI：提交审核 V020",
+      "fromRevision": 156,
+      "toRevision": 157
+    },
+    {
+      "id": "H2265681420c78e31",
+      "createdAt": "2026-12-08T19:17:17.839928+00:00",
+      "action": "CLI：审核 V020 通过",
+      "fromRevision": 157,
+      "toRevision": 158
+    },
+    {
+      "id": "Hf015a24baa04df30",
+      "createdAt": "2026-12-08T19:17:30.603284+00:00",
+      "action": "CLI：收口第5步任务（T051）",
+      "fromRevision": 158,
+      "toRevision": 159
+    },
+    {
+      "id": "H33b823c12f2c371f",
+      "createdAt": "2026-12-08T19:33:49.158100+00:00",
+      "action": "CLI：新增任务 配置 Git 版本管理、公开仓库与 GitHub Pages 自动部署流程",
+      "fromRevision": 159,
+      "toRevision": 160
+    }
+  ]
+}

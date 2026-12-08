@@ -1,0 +1,413 @@
+{
+  "fixture_id": "FX-001 固定八日回归",
+  "ruleset_id": "wangchuan-1.0",
+  "source": "规格书 v1.0 第12章；牌序为反推重建",
+  "mode": "standard",
+  "reshuffle_seed": "FX-001-reshuffle",
+  "poems": [
+    "P01",
+    "P02",
+    "P03",
+    "P07",
+    "P08",
+    "P09"
+  ],
+  "opening_hand": [
+    "I_WOOD",
+    "I_SOUND",
+    "I_HUMAN",
+    "I_TRAVEL"
+  ],
+  "opening_seen": [
+    "I_LIGHT",
+    "I_WATER",
+    "I_HUMAN"
+  ],
+  "imagery_deck": [
+    "I_WATER",
+    "I_LIGHT",
+    "I_WOOD",
+    "I_WOOD",
+    "I_HUMAN",
+    "I_HUMAN",
+    "I_TRAVEL",
+    "I_LIGHT",
+    "I_WATER",
+    "I_LIGHT",
+    "I_SOUND",
+    "I_TRAVEL",
+    "I_TRAVEL",
+    "I_SOUND",
+    "I_WATER",
+    "I_WOOD",
+    "I_SOUND"
+  ],
+  "opening_technique": [
+    "A01",
+    "T04"
+  ],
+  "technique_deck": [
+    "A03",
+    "T03",
+    "A05",
+    "T01",
+    "T05",
+    "A04",
+    "A02",
+    "T06",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A06",
+    "T01",
+    "T02",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06"
+  ],
+  "equip_display": [
+    "E02",
+    "E01",
+    "E06"
+  ],
+  "equip_pick": "E02",
+  "equip_row": [
+    "E04",
+    "E05",
+    "E03"
+  ],
+  "equip_deck": [
+    "E01",
+    "E06"
+  ],
+  "weather": [
+    "W01",
+    "W04",
+    "W03",
+    "W02",
+    "W01",
+    "W02",
+    "W03",
+    "W04"
+  ],
+  "invitations": [
+    "N01",
+    "N05",
+    "N02",
+    "N03",
+    "N06",
+    "N04",
+    "N08",
+    "N07"
+  ],
+  "script": [
+    {
+      "day": 1,
+      "steps": [
+        {
+          "do": "tip",
+          "card": "T04",
+          "take": "LIGHT"
+        },
+        {
+          "do": "action",
+          "card": "A01",
+          "take": "WATER"
+        },
+        {
+          "do": "poem",
+          "poem": "P08",
+          "pay": [
+            "WATER",
+            "TRAVEL",
+            "WOOD"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "steps": [
+        {
+          "do": "yingyao",
+          "pay": "WOOD",
+          "take": [
+            "WATER",
+            "HUMAN"
+          ]
+        },
+        {
+          "do": "poem",
+          "poem": "P07",
+          "pay": [
+            "WATER",
+            "LIGHT",
+            "HUMAN"
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "steps": [
+        {
+          "do": "action",
+          "card": "A05",
+          "take": "LIGHT"
+        },
+        {
+          "do": "poem",
+          "poem": "P02",
+          "pay": [
+            "SOUND",
+            "LIGHT"
+          ],
+          "sketch": "SOUND"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "steps": [
+        {
+          "do": "zhiban",
+          "pay": "HUMAN",
+          "equip": "E04"
+        },
+        {
+          "do": "caifeng",
+          "mode": "public",
+          "boat": true,
+          "take": [
+            "WOOD",
+            "HUMAN"
+          ],
+          "discard": "HUMAN"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "steps": [
+        {
+          "do": "action",
+          "card": "A03",
+          "take": "HUMAN"
+        },
+        {
+          "do": "poem",
+          "poem": "P01",
+          "pay": [
+            "WOOD",
+            "SOUND"
+          ],
+          "sketch": "WOOD"
+        },
+        {
+          "do": "tip",
+          "card": "T05",
+          "trace": "SOUNDTRACE"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "steps": [
+        {
+          "do": "action",
+          "card": "A04",
+          "take": "TRAVEL",
+          "invite": {
+            "pay": "TRAVEL",
+            "take": [
+              "LIGHT",
+              "WATER"
+            ]
+          }
+        },
+        {
+          "do": "poem",
+          "poem": "P03",
+          "pay": [
+            "HUMAN",
+            "WOOD"
+          ],
+          "sketch": "WOOD"
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "steps": [
+        {
+          "do": "action",
+          "card": "A02",
+          "keep": [
+            "TRAVEL",
+            "SOUND"
+          ]
+        },
+        {
+          "do": "caifeng",
+          "mode": "public",
+          "boat": true,
+          "take": [
+            "LIGHT",
+            "SOUND"
+          ],
+          "discard": "SOUND"
+        }
+      ],
+      "end_discard": [
+        "WATER"
+      ]
+    },
+    {
+      "day": 8,
+      "steps": [
+        {
+          "do": "yingyao",
+          "pay": "SOUND",
+          "take": [
+            "WOOD",
+            "TRAVEL"
+          ]
+        },
+        {
+          "do": "poem",
+          "poem": "P09",
+          "pay": [
+            "TRAVEL",
+            "LIGHT",
+            "WOOD"
+          ],
+          "convert": {
+            "card": "WOOD",
+            "as": "HUMAN",
+            "via": "jiejing"
+          }
+        }
+      ]
+    }
+  ],
+  "expected_daily": [
+    {
+      "day": 1,
+      "poem_score": 7,
+      "responses": 0,
+      "total": 7,
+      "quiet": 1,
+      "hand": [
+        "SOUND",
+        "HUMAN",
+        "LIGHT",
+        "WOOD"
+      ],
+      "sketch": null
+    },
+    {
+      "day": 2,
+      "poem_score": 12,
+      "responses": 1,
+      "total": 13,
+      "quiet": 1,
+      "hand": [
+        "SOUND",
+        "HUMAN"
+      ],
+      "sketch": null
+    },
+    {
+      "day": 3,
+      "poem_score": 17,
+      "responses": 1,
+      "total": 18,
+      "quiet": 2,
+      "hand": [
+        "HUMAN"
+      ],
+      "sketch": "SOUND"
+    },
+    {
+      "day": 4,
+      "poem_score": 17,
+      "responses": 1,
+      "total": 18,
+      "quiet": 2,
+      "hand": [
+        "SOUND",
+        "WOOD"
+      ],
+      "sketch": null
+    },
+    {
+      "day": 5,
+      "poem_score": 22,
+      "responses": 1,
+      "total": 23,
+      "quiet": 2,
+      "hand": [
+        "HUMAN"
+      ],
+      "sketch": "WOOD"
+    },
+    {
+      "day": 6,
+      "poem_score": 27,
+      "responses": 2,
+      "total": 29,
+      "quiet": 2,
+      "hand": [
+        "LIGHT",
+        "WATER"
+      ],
+      "sketch": "WOOD"
+    },
+    {
+      "day": 7,
+      "poem_score": 27,
+      "responses": 2,
+      "total": 29,
+      "quiet": 2,
+      "hand": [
+        "LIGHT",
+        "WOOD",
+        "TRAVEL",
+        "LIGHT",
+        "SOUND"
+      ],
+      "sketch": null
+    },
+    {
+      "day": 8,
+      "poem_score": 34,
+      "responses": 3,
+      "total": 37,
+      "quiet": 2,
+      "hand": [
+        "LIGHT",
+        "WOOD",
+        "TRAVEL"
+      ],
+      "sketch": null
+    }
+  ],
+  "expected_final": {
+    "timed_actions": 16,
+    "poems": 6,
+    "poem_score": 34,
+    "company": 3,
+    "total": 37,
+    "quiet": 2,
+    "imagery_reshuffles": 1,
+    "technique_hand": [
+      "T01",
+      "T06"
+    ]
+  }
+}
