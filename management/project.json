@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "templateVersion": "1.1.0",
-  "revision": 160,
+  "revision": 161,
   "project": {
     "name": "辋川八日",
     "scope": "《辋川八日》王维题材单人卡牌游戏，平台为 Web（浏览器）。范围：规则引擎、卡牌数据、Web 可玩版、视觉与音效、引导与图鉴。规则依据 10-plan 规格书 v1.0 及经审核的修订说明。",
@@ -356,6 +356,13 @@
     {
       "id": "T042",
       "title": "配置 Git 版本管理、公开仓库与 GitHub Pages 自动部署流程",
+      "status": "完成",
+      "blocker": "",
+      "batchId": ""
+    },
+    {
+      "id": "T052",
+      "title": "手机 PWA 全屏支持与小高度横屏 HUD 防重叠适配",
       "status": "完成",
       "blocker": "",
       "batchId": ""
@@ -2210,6 +2217,13 @@
       "action": "CLI：新增任务 配置 Git 版本管理、公开仓库与 GitHub Pages 自动部署流程",
       "fromRevision": 159,
       "toRevision": 160
+    },
+    {
+      "id": "Haac0608d8ff544d7",
+      "createdAt": "2026-12-09T17:26:52.181662+00:00",
+      "action": "CLI：新增任务 手机 PWA 全屏支持与小高度横屏 HUD 防重叠适配",
+      "fromRevision": 160,
+      "toRevision": 161
     }
   ]
 }

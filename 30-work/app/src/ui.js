@@ -208,6 +208,12 @@ export function renderTitleScreen(E, ui, saveInfo) {
   const contBtn = saveInfo
     ? `<button class="tbtn secondary" data-act="resumeSave">继续前卷<small>${esc(saveInfo.text)}</small></button>`
     : `<button class="tbtn secondary" disabled>继续前卷<small>暂无存档</small></button>`;
+  const fsBtn = ui.canFullscreen
+    ? `<button class="tbtn secondary" data-act="fullscreen">${ui.isFullscreen ? '退出全屏' : '全屏游玩'}</button>`
+    : '';
+  const iosTip = ui.showIosInstallTip
+    ? `<div class="ios-install-tip" role="note"><span>用 Safari 分享 → 添加到主屏幕，即可无地址栏全屏游玩</span><button class="ios-tip-close" data-act="dismissIosTip" aria-label="关闭提示">×</button></div>`
+    : '';
   return `
     <div class="title-emblem">
       <span class="title-seal-tag">王维诗境 · 单人山水卡牌</span>
@@ -220,7 +226,9 @@ export function renderTitleScreen(E, ui, saveInfo) {
       ${contBtn}
       <button class="tbtn secondary" data-act="sheet" data-v="poemsAll">诗卷图鉴</button>
       <button class="tbtn secondary" data-act="sheet" data-v="settings">设置</button>
-    </div>`;
+      ${fsBtn}
+    </div>
+    ${iosTip}`;
 }
 
 // ① 左上角：当日信息卡（第X日+今日天气+次日图标+当日踪迹与邀约）+ 透明浮空竖排全局数值柱（得分→时辰→静意）
@@ -651,10 +659,14 @@ export function renderSheet(E, story, ui) {
     return wrap('诗卷图鉴 · 十二首唐诗', `<div class="opts">${items}</div><p class="note">${esc(editionNote(ui.texts))}</p>`);
   }
   if (sh.type === 'settings') {
+    const fsBtn = ui.canFullscreen ? `<button class="mini ${ui.isFullscreen ? 'on' : ''}" data-act="fullscreen">${ui.isFullscreen ? '退出全屏' : '全屏游玩'}</button>` : '';
+    const iosTip = ui.showIosInstallTip
+      ? `<div class="ios-install-tip in-menu" role="note"><span>用 Safari 分享 → 添加到主屏幕，即可无地址栏全屏游玩</span><button class="ios-tip-close" data-act="dismissIosTip" aria-label="关闭提示">×</button></div>`
+      : '';
     return wrap('设置与选项', `
-      <div class="rows"><button class="mini" data-act="assist">目标辅助：${ui.assist ? '开' : '关'}</button><button class="mini" id="sound">声音切换</button><button class="mini" data-act="fixtureRun">两日演练（逐笔题诗回归）</button></div>
+      <div class="rows"><button class="mini" data-act="assist">目标辅助：${ui.assist ? '开' : '关'}</button><button class="mini" id="sound">声音切换</button>${fsBtn}<button class="mini" data-act="fixtureRun">两日演练（逐笔题诗回归）</button></div>
       <div class="rows"><button class="mini" data-act="sheet" data-v="rules">规则速查</button><button class="mini" data-act="ratio" data-v="21">21:9 预览</button><button class="mini" data-act="ratio" data-v="16">16:9 预览</button><button class="mini" data-act="ratio" data-v="auto">自动适配</button></div>
-      <p class="note">目标辅助默认关闭（含今日卷首、可达上限与天气记牌）。</p>`);
+      <p class="note">目标辅助默认关闭（含今日卷首、可达上限与天气记牌）。</p>${iosTip}`);
   }
   if (sh.type === 'rules') return wrap('规则速查（v1.1）', rulesBody(E));
   if (sh.type === 'poemText') {
@@ -673,12 +685,17 @@ export function renderSheet(E, story, ui) {
   if (!s) return '';
 
   switch (sh.type) {
-    case 'menu':
+    case 'menu': {
+      const fsBtn = ui.canFullscreen ? `<button class="mini ${ui.isFullscreen ? 'on' : ''}" data-act="fullscreen">${ui.isFullscreen ? '退出全屏' : '全屏游玩'}</button>` : '';
+      const iosTip = ui.showIosInstallTip
+        ? `<div class="ios-install-tip in-menu" role="note"><span>用 Safari 分享 → 添加到主屏幕，即可无地址栏全屏游玩</span><button class="ios-tip-close" data-act="dismissIosTip" aria-label="关闭提示">×</button></div>`
+        : '';
       return wrap('辋川八日 · 菜单', `
-        <div class="rows"><button class="mini primary" data-act="sheet" data-v="newrun">开始新局</button><button class="mini" data-act="goTitle">回到主画面</button><button class="mini" data-act="fixtureRun">两日演练</button><button class="mini" id="sound">声音</button></div>
+        <div class="rows"><button class="mini primary" data-act="sheet" data-v="newrun">开始新局</button><button class="mini" data-act="goTitle">回到主画面</button><button class="mini" data-act="fixtureRun">两日演练</button><button class="mini" id="sound">声音</button>${fsBtn}</div>
         <div class="rows"><button class="mini" data-act="assist">目标辅助：${ui.assist ? '开' : '关'}</button>${ui.assist ? '<button class="mini" data-act="sheet" data-v="brief">今日卷首</button>' : ''}<button class="mini" data-act="sheet" data-v="rules">规则速查</button><button class="mini" data-act="sheet" data-v="log">本局日志</button>${s.ap > 0 && s.phase === 'ACTION_IDLE' ? '<button class="mini" data-act="endDay">提前结束今日</button>' : ''}</div>
         <div class="rows"><button class="mini" data-act="ratio" data-v="21">21:9 预览</button><button class="mini" data-act="ratio" data-v="16">16:9 预览</button><button class="mini" data-act="ratio" data-v="auto">自动适配</button><button class="mini ${ui.guide ? 'on' : ''}" data-act="guide">安全区与锚点辅助</button></div>
-        <p class="note">对局每步自动保存至本机浏览器；回到主画面可随时「继续前卷」。</p>`);
+        <p class="note">对局每步自动保存至本机浏览器；回到主画面可随时「继续前卷」。</p>${iosTip}`);
+    }
     case 'poems': {
       const one = (pid) => {
         const p = E.defs[pid], c = s.completed[pid];

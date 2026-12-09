@@ -2,7 +2,7 @@
 // 产物为单文件 HTML；构建前后校验嵌入引擎与正本一致。
 // 支持 --color-format=webp|png（默认 webp）与 --webp-quality=88；
 // 源文件在 assets/poems/*/ 一律保留无损 PNG，depth/flow/env 数据贴图始终无损内联。
-import {readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, statSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, statSync, copyFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {dirname, join, relative} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -186,6 +186,26 @@ if (!html.includes(engineBuf.toString('utf8').split('\n')[0].trim())) {
 mkdirSync(outDir, {recursive: true});
 writeFileSync(out, html);
 
+const pwaFiles = [];
+for (const file of ['manifest.webmanifest', 'sw.js']) {
+  const src = join(dir, file);
+  if (existsSync(src)) {
+    copyFileSync(src, join(outDir, file));
+    pwaFiles.push(relative(root, join(outDir, file)));
+  }
+}
+const pwaDir = join(dir, 'pwa');
+if (existsSync(pwaDir)) {
+  const outPwaDir = join(outDir, 'pwa');
+  mkdirSync(outPwaDir, {recursive: true});
+  for (const name of readdirSync(pwaDir).sort()) {
+    const src = join(pwaDir, name);
+    if (!statSync(src).isFile()) continue;
+    copyFileSync(src, join(outPwaDir, name));
+    pwaFiles.push(relative(root, join(outPwaDir, name)));
+  }
+}
+
 const manifest = {
   builtAt: new Date().toISOString(),
   output: rel,
@@ -194,6 +214,7 @@ const manifest = {
   canonical,
   engineSource: relative(root, join(engineDir, 'engine.js')),
   dataSource: relative(root, join(dataDir, 'cards.json')),
+  pwaFiles,
   sceneBundle: {
     colorFormat,
     webpQuality: colorFormat === 'webp' ? webpQuality : null,

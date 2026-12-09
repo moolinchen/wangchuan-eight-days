@@ -998,6 +998,26 @@ count++;
   count++;
 }
 
+// AG. PWA 全屏按钮与 iOS Safari 安装轻提示渲染分支
+{
+  const r = newRun('s9');
+  const titleFs = renderTitleScreen(r.E, {mode: 'standard', seed: 'pwa01', canFullscreen: true, isFullscreen: false, showIosInstallTip: false}, null);
+  assert.ok(titleFs.includes('data-act="fullscreen"') && titleFs.includes('全屏游玩'));
+  assert.ok(!titleFs.includes('添加到主屏幕'));
+
+  const titleExit = renderTitleScreen(r.E, {mode: 'standard', seed: 'pwa01', canFullscreen: true, isFullscreen: true, showIosInstallTip: false}, null);
+  assert.ok(titleExit.includes('退出全屏'));
+
+  const titleIos = renderTitleScreen(r.E, {mode: 'standard', seed: 'pwa01', canFullscreen: false, isFullscreen: false, showIosInstallTip: true}, null);
+  assert.ok(!titleIos.includes('data-act="fullscreen"'), '不支持 requestFullscreen 时隐藏全屏按钮');
+  assert.ok(titleIos.includes('用 Safari 分享 → 添加到主屏幕') && titleIos.includes('data-act="dismissIosTip"'));
+
+  const menuFs = renderSheet(r.E, r, {assist: false, sel: [], sheet: {type: 'menu'}, canFullscreen: true, isFullscreen: false, showIosInstallTip: true});
+  assert.ok(menuFs.includes('data-act="fullscreen"') && menuFs.includes('data-act="dismissIosTip"'));
+  assert.ok(!menuFs.includes('undefined'));
+  count++;
+}
+
 // S. 覆盖核对：十种引擎选择都在对局里真实走到过（不只是模型能描述）
 {
   const all = ['mulligan', 'equip', 'seen', 'discard', 'view', 'refresh', 'trace', 'sketch', 'fangyou', 'endDiscard'];
