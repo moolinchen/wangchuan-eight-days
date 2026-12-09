@@ -48,8 +48,11 @@ jobs:
 
       - name: Prepare Pages site
         run: |
-          mkdir -p _site
+          mkdir -p _site _site/pwa
           cp "30-work/app/dist/辋川八日_正式工程_dev.html" _site/index.html
+          cp "30-work/app/dist/manifest.webmanifest" _site/manifest.webmanifest
+          cp "30-work/app/dist/sw.js" _site/sw.js
+          cp -r 30-work/app/dist/pwa/* _site/pwa/
           touch _site/.nojekyll
 
       - name: Setup Pages

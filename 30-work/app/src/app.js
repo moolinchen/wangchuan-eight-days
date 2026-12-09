@@ -9,7 +9,7 @@ const PREF_KEY = 'wangchuan-v04-prefs';
 const randSeed = () => Math.random().toString(36).slice(2, 8);
 const escText = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const loadPrefs = () => { try { return JSON.parse(localStorage.getItem(PREF_KEY)) || {}; } catch { return {}; } };
-const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify({assist: ui.assist, mode: ui.mode})); } catch { /* 忽略 */ } };
+const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify({assist: ui.assist, mode: ui.mode, iosTipDismissed: ui.iosTipDismissed})); } catch { /* 忽略 */ } };
 
 const prefs = loadPrefs();
 let game = null;          // Run（八日）或 TwoDayStory（两日演练）
@@ -20,6 +20,10 @@ const ui = {
   screen: 'title',        // 'title' | 'play'
   mode: prefs.mode || DEFAULT_PREFS.mode,
   assist: prefs.assist ?? DEFAULT_PREFS.assist,
+  iosTipDismissed: !!prefs.iosTipDismissed,
+  canFullscreen: false,
+  isFullscreen: false,
+  showIosInstallTip: false,
   seed: randSeed(),
   selPoem: null,
   sel: [],
@@ -120,8 +124,77 @@ function clearLocalPopups() {
   ui.equipDetail = null;
 }
 
+function isIosDevice() {
+  const ua = navigator.userAgent || '';
+  return /iP(hone|od|ad)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function isStandaloneMode() {
+  return !!(
+    navigator.standalone === true ||
+    (typeof matchMedia === 'function' &&
+      (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches))
+  );
+}
+function canUseFullscreen() {
+  const el = document.documentElement;
+  const req = el && (el.requestFullscreen || el.webkitRequestFullscreen);
+  const enabled = document.fullscreenEnabled ?? document.webkitFullscreenEnabled;
+  return !!req && enabled !== false;
+}
+function isFullscreenNow() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function syncPwaUiState() {
+  ui.canFullscreen = canUseFullscreen();
+  ui.isFullscreen = isFullscreenNow();
+  ui.showIosInstallTip = isIosDevice() && !isStandaloneMode() && !ui.iosTipDismissed;
+}
+async function toggleFullscreen() {
+  if (!canUseFullscreen()) return;
+  try {
+    if (isFullscreenNow()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) await exit.call(document);
+      try { screen.orientation?.unlock?.(); } catch { /* 忽略 */ }
+    } else {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        try { await req.call(el, {navigationUI: 'hide'}); }
+        catch { await req.call(el); }
+      }
+      try { await screen.orientation?.lock?.('landscape'); } catch { /* 忽略 */ }
+    }
+  } catch {
+    toast('当前环境暂不支持切换全屏');
+  }
+  fit();
+  render();
+}
+function adjustHandFit() {
+  const track = $('#track');
+  if (!track) return;
+  track.style.removeProperty('--fan-fit-img');
+  track.style.removeProperty('--fan-fit-spec');
+  const avail = track.clientWidth;
+  if (!avail || track.scrollWidth <= avail) return;
+  const imgCards = track.querySelectorAll('.hand-fan.imagery .gcard').length;
+  const specCards = track.querySelectorAll('.hand-fan.special .gcard').length;
+  const gaps = Math.max(0, imgCards - 1) + Math.max(0, specCards - 1);
+  if (gaps <= 0) return;
+  const excess = track.scrollWidth - avail + 2;
+  const delta = Math.ceil(excess / gaps);
+  const imgFan = track.querySelector('.hand-fan.imagery');
+  const specFan = track.querySelector('.hand-fan.special');
+  const baseImg = imgFan ? (parseFloat(getComputedStyle(imgFan).getPropertyValue('--fan-base-img')) || -8) : -8;
+  const baseSpec = specFan ? (parseFloat(getComputedStyle(specFan).getPropertyValue('--fan-base-spec')) || -6) : -6;
+  track.style.setProperty('--fan-fit-img', Math.max(-44, baseImg - delta) + 'px');
+  track.style.setProperty('--fan-fit-spec', Math.max(-44, baseSpec - delta) + 'px');
+}
+
 // ───────── 渲染 ─────────
 function render() {
+  syncPwaUiState();
   const live = ui.screen === 'play' && !!game && (!!game.state || !!game.ses.pending);
   root.classList.toggle('noplay', !live);
 
@@ -193,6 +266,7 @@ function render() {
     sb.textContent = sound.on ? '声音：开' : '声音：关';
     sb.setAttribute('aria-pressed', String(sound.on));
   }
+  if (live) adjustHandFit();
   window.__ready = true;
 }
 
@@ -599,6 +673,8 @@ const handlers = {
   acceptEnd() { ui.sheet = null; commit({kind: 'endDay'}); },
   guide() { ui.guide = !ui.guide; ui.sheet = null; render(); },
   ratio(v) { ui.ratio = v; ui.sheet = null; fit(); render(); },
+  fullscreen() { toggleFullscreen(); },
+  dismissIosTip() { ui.iosTipDismissed = true; savePrefs(); render(); },
 };
 
 function toggleSel(v) {
@@ -653,7 +729,8 @@ $('#archive').onclick = () => { ui.sheet = {type: 'end'}; render(); };
 
 // ───────── 尺寸与快捷键 ─────────
 function fit() {
-  const w = innerWidth, h = innerHeight;
+  const w = document.documentElement.clientWidth || innerWidth;
+  const h = document.documentElement.clientHeight || innerHeight;
   let sw = w, sh = h;
   if (ui.ratio !== 'auto') {
     const r = ui.ratio === '21' ? 21 / 9 : 16 / 9;
@@ -664,10 +741,21 @@ function fit() {
   root.style.height = sh + 'px';
   root.dataset.density = sw / sh < 1.85 ? 'compact' : sw / sh >= 2.1 ? 'wide' : 'normal';
   if (sceneRenderer) sceneRenderer.resize(sw, sh);
+  if (ui.screen === 'play' && game) adjustHandFit();
   if (w < h) pausePerformance();
 }
 addEventListener('resize', fit);
+addEventListener('orientationchange', () => setTimeout(fit, 80));
 window.visualViewport?.addEventListener('resize', fit);
+document.addEventListener('fullscreenchange', () => { fit(); render(); });
+document.addEventListener('webkitfullscreenchange', () => { fit(); render(); });
+if ('serviceWorker' in navigator && /^https?:$/i.test(location.protocol)) {
+  addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {scope: './', updateViaCache: 'none'})
+      .then((reg) => { reg.update?.().catch(() => {}); })
+      .catch(() => {});
+  }, {once: true});
+}
 root.addEventListener('pointermove', (e) => {
   if (!sceneRenderer || !root.classList.contains('gl-ready')) return;
   const r = root.getBoundingClientRect();
