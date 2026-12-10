@@ -171,25 +171,51 @@ async function toggleFullscreen() {
   fit();
   render();
 }
+function measureTrackContentWidth(track) {
+  const fans = [...track.querySelectorAll('.hand-fan')];
+  if (!fans.length) return track.scrollWidth;
+  const st = getComputedStyle(track);
+  const gap = parseFloat(st.columnGap || st.gap) || 0;
+  let total = gap * Math.max(0, fans.length - 1);
+  for (const fan of fans) {
+    const cards = [...fan.querySelectorAll('.gcard')];
+    if (!cards.length) {
+      total += fan.getBoundingClientRect().width;
+      continue;
+    }
+    const firstRect = cards[0].getBoundingClientRect();
+    const lastRect = cards[cards.length - 1].getBoundingClientRect();
+    total += Math.max(0, lastRect.right - firstRect.left);
+  }
+  return total;
+}
 function adjustHandFit() {
   const track = $('#track');
   if (!track) return;
   track.style.removeProperty('--fan-fit-img');
   track.style.removeProperty('--fan-fit-spec');
+  track.style.removeProperty('--hand-gap');
   const avail = track.clientWidth;
-  if (!avail || track.scrollWidth <= avail) return;
+  if (!avail) return;
+  let contentWidth = measureTrackContentWidth(track);
+  if (contentWidth <= avail) return;
   const imgCards = track.querySelectorAll('.hand-fan.imagery .gcard').length;
   const specCards = track.querySelectorAll('.hand-fan.special .gcard').length;
   const gaps = Math.max(0, imgCards - 1) + Math.max(0, specCards - 1);
-  if (gaps <= 0) return;
-  const excess = track.scrollWidth - avail + 2;
-  const delta = Math.ceil(excess / gaps);
-  const imgFan = track.querySelector('.hand-fan.imagery');
-  const specFan = track.querySelector('.hand-fan.special');
-  const baseImg = imgFan ? (parseFloat(getComputedStyle(imgFan).getPropertyValue('--fan-base-img')) || -8) : -8;
-  const baseSpec = specFan ? (parseFloat(getComputedStyle(specFan).getPropertyValue('--fan-base-spec')) || -6) : -6;
-  track.style.setProperty('--fan-fit-img', Math.max(-44, baseImg - delta) + 'px');
-  track.style.setProperty('--fan-fit-spec', Math.max(-44, baseSpec - delta) + 'px');
+  if (gaps > 0) {
+    const excess = contentWidth - avail + 4;
+    const delta = Math.ceil(excess / gaps);
+    const imgFan = track.querySelector('.hand-fan.imagery');
+    const specFan = track.querySelector('.hand-fan.special');
+    const baseImg = imgFan ? (parseFloat(getComputedStyle(imgFan).getPropertyValue('--fan-base-img')) || -8) : -8;
+    const baseSpec = specFan ? (parseFloat(getComputedStyle(specFan).getPropertyValue('--fan-base-spec')) || -6) : -6;
+    track.style.setProperty('--fan-fit-img', Math.max(-48, baseImg - delta) + 'px');
+    track.style.setProperty('--fan-fit-spec', Math.max(-48, baseSpec - delta) + 'px');
+  }
+  contentWidth = measureTrackContentWidth(track);
+  if (contentWidth > avail) {
+    track.style.setProperty('--hand-gap', '4px');
+  }
 }
 
 // ───────── 渲染 ─────────
