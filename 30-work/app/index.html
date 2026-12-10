@@ -151,7 +151,7 @@ button:disabled{opacity:.44;cursor:default}
 @keyframes floatPulse{0%,100%{transform:translateY(-4px)}50%{transform:translateY(-8px)}}
 
 /* ── ⑦ 底部正中：意象牌 + 锦囊牌展示区（卡牌扇排） ── */
-.zone-hand{position:absolute;left:calc(var(--safeX) + 210px);right:calc(var(--safeX) + 168px);bottom:var(--bottom);height:106px;z-index:14;display:flex;align-items:flex-end;justify-content:center;gap:10px;pointer-events:none}
+.zone-hand{position:absolute;left:calc(var(--safeX) + 210px);right:calc(var(--safeX) + 168px);bottom:var(--bottom);height:106px;z-index:14;display:flex;align-items:flex-end;justify-content:center;gap:var(--hand-gap,10px);pointer-events:none}
 .hand-fan{display:flex;align-items:flex-end;pointer-events:auto;max-width:100%}
 .hand-fan.imagery{--fan-base-img:-8px}
 .hand-fan.special{--fan-base-spec:-6px}
@@ -218,12 +218,12 @@ button:disabled{opacity:.44;cursor:default}
 /* ── 就近锚定 Tips 与气泡体系 ── */
 .tips-bar{display:none;position:absolute;left:50%;top:96px;transform:translateX(-50%);z-index:25;align-items:center;gap:8px;padding:6px 13px;max-width:min(680px,86%);background:var(--ink-deep);backdrop-filter:blur(10px);border:1.5px solid var(--gold);border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.56);font-size:var(--fs-body);color:var(--paper);flex-wrap:wrap;justify-content:center}
 .tips-bar.open{display:inline-flex}
-.seen-tips{display:none;position:absolute;left:70px;bottom:calc(var(--bottom) + 110px);z-index:32;align-items:center;gap:8px;padding:6px 12px;max-width:min(480px,72%);background:var(--ink-deep);backdrop-filter:blur(10px);border:1.5px solid var(--gold);border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.60);font-size:var(--fs-body);color:var(--paper);flex-wrap:wrap}
+.seen-tips{display:none;position:absolute;left:calc(var(--safeX) + 58px);bottom:calc(var(--bottom) + 110px);z-index:32;align-items:center;gap:8px;padding:6px 12px;max-width:min(480px,72%);background:var(--ink-deep);backdrop-filter:blur(10px);border:1.5px solid var(--gold);border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.60);font-size:var(--fs-body);color:var(--paper);flex-wrap:wrap}
 .seen-tips.open{display:inline-flex}
 .seen-tips::after{content:"";position:absolute;left:42px;bottom:-7px;width:11px;height:11px;background:var(--ink-deep);border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg)}
 .card-popover{display:none;position:absolute;left:50%;bottom:calc(var(--bottom) + 110px);transform:translateX(-50%);z-index:32;align-items:center;gap:8px;padding:6px 12px;max-width:min(620px,84%);background:var(--ink-deep);backdrop-filter:blur(10px);border:1.5px solid var(--gold);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.62);font-size:var(--fs-body);color:var(--paper);flex-wrap:wrap;justify-content:center}
 .card-popover.open{display:inline-flex}
-.equip-detail-pop{display:none;position:absolute;right:78px;top:94px;width:274px;z-index:34;flex-direction:column;gap:7px;padding:9px 11px;background:var(--ink-deep);backdrop-filter:blur(12px);border:1.5px solid var(--gold);border-radius:11px;box-shadow:0 12px 30px rgba(0,0,0,.62)}
+.equip-detail-pop{display:none;position:absolute;right:calc(var(--safeX) + 66px);top:94px;width:274px;max-height:calc(100% - 110px);overflow:auto;z-index:34;flex-direction:column;gap:7px;padding:9px 11px;background:var(--ink-deep);backdrop-filter:blur(12px);border:1.5px solid var(--gold);border-radius:11px;box-shadow:0 12px 30px rgba(0,0,0,.62)}
 .equip-detail-pop.open{display:flex}
 .equip-detail-pop::after{content:"";position:absolute;right:-7px;top:22px;width:11px;height:11px;background:var(--ink-deep);border-top:1.5px solid var(--gold);border-right:1.5px solid var(--gold);transform:rotate(45deg)}
 .equip-detail-pop.slot-travel{top:160px}
@@ -355,7 +355,7 @@ button:disabled{opacity:.44;cursor:default}
   .cond-icon{width:14px;height:14px}.cond-icon svg{width:9px;height:9px}
   .icon-btn{width:34px;height:34px}
   .seen-card{width:45px;height:70px}.seen-emblem{width:22px;height:70px}
-  .zone-hand{left:calc(var(--safeX) + 191px);right:calc(var(--safeX) + 162px);gap:5px}
+  .zone-hand{left:calc(var(--safeX) + 191px);right:calc(var(--safeX) + 162px);--hand-gap:5px}
   .gcard{width:62px;height:94px}.gcard.type-action,.gcard.type-tip{width:66px}
   .hand-fan.imagery{--fan-base-img:-14px}
   .hand-fan.special{--fan-base-spec:-10px}
@@ -364,7 +364,7 @@ button:disabled{opacity:.44;cursor:default}
   .stat-row.is-score .num{font-size:21px}.stat-row .num{font-size:17px}
 }
 @container(max-width:700px){
-  .zone-hand{left:calc(var(--safeX) + 180px);right:calc(var(--safeX) + 146px);gap:4px}
+  .zone-hand{left:calc(var(--safeX) + 180px);right:calc(var(--safeX) + 146px);--hand-gap:4px}
   .gcard{width:60px;height:90px}.gcard.type-action,.gcard.type-tip{width:64px}
   .hand-fan.imagery{--fan-base-img:-18px}
   .hand-fan.tight{--fan-base-img:-28px;--fan-base-spec:-18px}
@@ -382,9 +382,16 @@ button:disabled{opacity:.44;cursor:default}
 }
 @container(min-width:900px){
   .top-bar{gap:10px}.zone-poems{gap:7px}
-  .zone-hand{left:calc(var(--safeX) + 216px);right:calc(var(--safeX) + 178px);gap:16px}
+  .zone-hand{left:calc(var(--safeX) + 216px);right:calc(var(--safeX) + 178px);--hand-gap:16px}
   .hand-fan.imagery{--fan-base-img:-4px}
   .hand-fan.special{--fan-base-spec:-2px}
+}
+@container(max-height:435px){
+  .zone-equip{top:calc(var(--safeY) + 56px);gap:8px}
+  .equip-slot{height:54px}
+  .equip-detail-pop{right:calc(var(--safeX) + 170px);top:calc(var(--safeY) + 84px);max-height:calc(100% - var(--safeY) - var(--bottom) - 192px)}
+  .equip-detail-pop::after{display:none}
+  .equip-detail-pop.slot-travel{top:calc(var(--safeY) + 84px);max-height:calc(100% - var(--safeY) - var(--bottom) - 192px)}
 }
 @container(max-height:385px){
   .screen{--safeY:max(6px,env(safe-area-inset-top));--bottom:max(6px,env(safe-area-inset-bottom))}
@@ -434,7 +441,7 @@ button:disabled{opacity:.44;cursor:default}
   .deck-pile{width:46px;height:46px;border-radius:8px}
   .deck-pile .deck-num{font-size:17px}
   .deck-pile .deck-lbl{font-size:var(--fs-sub)}
-  .zone-hand{left:calc(var(--safeX) + 177px);right:calc(var(--safeX) + 142px);height:86px;gap:6px}
+  .zone-hand{left:calc(var(--safeX) + 177px);right:calc(var(--safeX) + 142px);height:86px;--hand-gap:6px}
   .gcard{width:58px;height:80px;padding:3px;border-radius:8px}
   .gcard.type-action,.gcard.type-tip{width:62px}
   .gcard .card-badge{width:18px;height:18px;top:-5px;left:-4px}
